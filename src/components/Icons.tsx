@@ -91,3 +91,139 @@ export const LinkedInIcon = (p: IconProps) => (
     <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
   </svg>
 );
+
+/* ---------- Section icons ---------- */
+
+export const UserIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </Stroke>
+);
+
+export const BriefcaseIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="7" width="18" height="13" rx="2" />
+    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+  </Stroke>
+);
+
+export const FolderCodeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    <path d="m10 11-2 2 2 2M14 11l2 2-2 2" />
+  </Stroke>
+);
+
+export const LayersIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 3 2 8l10 5 10-5z" />
+    <path d="m2 12.5 10 5 10-5M2 17l10 5 10-5" />
+  </Stroke>
+);
+
+export const GraduationIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m2 9 10-5 10 5-10 5z" />
+    <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6" />
+  </Stroke>
+);
+
+export const SendIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M22 2 11 13" />
+    <path d="m22 2-7 20-4-9-9-4z" />
+  </Stroke>
+);
+
+/* ---------- Tech / practice icons (used where no brand logo exists) ---------- */
+
+export const CodeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" />
+  </Stroke>
+);
+
+export const DatabaseIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <ellipse cx="12" cy="5" rx="8" ry="3" />
+    <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+  </Stroke>
+);
+
+export const CloudIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M7 19a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10.5a4.25 4.25 0 0 1-1 8.5z" />
+  </Stroke>
+);
+
+export const BucketIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <ellipse cx="12" cy="6" rx="8" ry="2.5" />
+    <path d="m4 6 2 13.5c.2 1.2 2.9 2 6 2s5.8-.8 6-2L20 6" />
+  </Stroke>
+);
+
+export const WorkflowIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+    <path d="M10 6.5h4a3 3 0 0 1 3 3V14" />
+  </Stroke>
+);
+
+export const LambdaIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M7 4h3l8 16M12.6 9.4 6 20" />
+  </Stroke>
+);
+
+export const WarehouseIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M3 21V9l9-5 9 5v12" />
+    <path d="M7 21v-8h10v8M7 17h10" />
+  </Stroke>
+);
+
+export const ActivityIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M3 12h4l3 7 4-14 3 7h4" />
+  </Stroke>
+);
+
+export const FlowIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <circle cx="5" cy="12" r="2.5" />
+    <circle cx="19" cy="12" r="2.5" />
+    <path d="M7.5 12h9M13.5 9l3 3-3 3" />
+  </Stroke>
+);
+
+export const SchemaIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <rect x="3" y="3" width="7" height="5" rx="1" />
+    <rect x="14" y="3" width="7" height="5" rx="1" />
+    <rect x="8.5" y="16" width="7" height="5" rx="1" />
+    <path d="M6.5 8v3h11V8M12 11v5" />
+  </Stroke>
+);
+
+export const WavesIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M2 7c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 12.5c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2" />
+  </Stroke>
+);
+
+export const ShieldCheckIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m12 3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+    <path d="m9 12 2 2 4-4" />
+  </Stroke>
+);
+
+export const CubeIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z" />
+    <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
+  </Stroke>
+);

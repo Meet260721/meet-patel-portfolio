@@ -53,3 +53,11 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
 - Above-the-fold content must not depend on JS to become visible (LCP). Use the
   CSS `.rise` animation in the hero; `data-reveal` only below the fold.
 - Keep the tokens in `globals.css` at WCAG AA contrast in both themes.
+- Never put `backdrop-filter` (Tailwind `backdrop-blur`) on elements that sit over
+  the animated hero background: re-blurring every frame cost ~6.5 s of mobile TBT.
+- Infinite decorative animations must be listed in the reduced-motion block in
+  `globals.css` (`animation: none`); shortening the duration alone makes loops flicker.
+- Brand logos: paths copied from simple-icons (CC0) into `TechLogos.tsx`, rendered
+  once as an SVG sprite; skill → logo/icon mapping lives in `src/lib/tech.ts`.
+- Running `npm run build` while `npm run dev` is up can leave the browser with new markup
+  but stale CSS. After building, restart the dev server (`rm -rf .next`) and hard-refresh.

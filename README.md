@@ -16,7 +16,8 @@ template** by swapping in your own data ([see below](#use-this-template-with-you
 - **Sections**: Hero with call-to-action buttons, About with headline stats, Experience timeline, Projects cards, Skills, Education and Certifications, Contact.
 - **Hides what you don't use**: sections with no data (e.g. no projects yet) are left out of the page and the navigation. The résumé buttons appear only when `public/resume.pdf` exists.
 - **Dark and light mode**: follows the OS setting by default and remembers a manual choice. The theme is set before the first paint, so pages never flash the wrong colours.
-- **Subtle animations**: CSS hero entrance and scroll-reveal sections, both turned off for users who prefer reduced motion.
+- **Techy visual design**: cyan → violet palette, Space Grotesk headings with JetBrains Mono labels, an animated hero background (drifting glow, grid and "data pipeline" packets), icons for every section, and skill badges with tech logos.
+- **Subtle animations**: CSS hero entrance, staggered scroll-reveal, hover lift on cards, badges and buttons, and a reading-progress bar. Every animation stops completely for users who prefer reduced motion.
 - **Accessible**: semantic landmarks, skip link, keyboard-operable mobile menu, visible focus styles, WCAG AA contrast in both themes.
 - **SEO**: title and meta description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 image, favicons, `sitemap.xml`, `robots.txt`, and schema.org `Person` JSON-LD.
 - **Fast**: static HTML with no runtime server. Job durations for current roles update in the visitor's browser, so they stay accurate between deploys.
@@ -29,6 +30,8 @@ template** by swapping in your own data ([see below](#use-this-template-with-you
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [`next/og`](https://nextjs.org/docs/app/api-reference/functions/image-response) for the Open Graph image and favicons
 - [`next/font`](https://nextjs.org/docs/app/api-reference/components/font) with self-hosted Geist fonts
+- Fonts: [Geist](https://vercel.com/font), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), all via `next/font`
+- Tech logos: a few paths copied from [Simple Icons](https://simpleicons.org) (CC0) into `src/components/TechLogos.tsx`
 - No UI, icon, animation or theme libraries: everything else is hand-written.
 
 ## Getting started
@@ -69,7 +72,8 @@ Copy [`.env.example`](.env.example) to `.env.local`. Both values are read at **b
    ```
    Every field is typed and documented in [`src/data/types.ts`](src/data/types.ts), so your editor will flag anything missing or misspelled. Dates use `"YYYY-MM"`; set `end: null` for a current role.
 3. **Add your résumé** (optional): save it as `public/resume.pdf`. If you skip this, the download buttons don't appear.
-4. **Change the colours** (optional): edit the tokens at the top of [`src/app/globals.css`](src/app/globals.css). Each theme has a `--accent` colour; keep it at 4.5:1 contrast or better against `--bg`.
+4. **Change the colours** (optional): edit the tokens at the top of [`src/app/globals.css`](src/app/globals.css). Each theme has `--accent` and `--accent-2` gradient colours; keep both at 4.5:1 contrast or better against `--bg` and `--surface`.
+   Skill badges pick a logo or icon automatically from the skill name (see [`src/lib/tech.ts`](src/lib/tech.ts)); to add a brand logo, copy its path from [Simple Icons](https://simpleicons.org) into `TechLogos.tsx` and map it in `tech.ts`.
 5. **Update [`LICENSE`](LICENSE)** with your own name.
 6. Run `npm run dev` to check it, then deploy.
 

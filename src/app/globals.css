@@ -3,119 +3,440 @@
 /* `dark:` utilities follow the data-theme attribute set by the inline theme script. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ---------- Design tokens ----------
-   Contrast (WCAG AA): fg/bg ≥ 15:1, muted/bg ≥ 7:1, accent/bg ≥ 5:1. */
+/* ============================================================
+   Design tokens
+   Cyan → violet "data" gradient on deep navy / clean white.
+   Contrast (WCAG AA) is checked for every text pair:
+   fg/bg ≥ 15:1 · muted/bg & muted/surface ≥ 6.5:1 · accent/bg ≥ 5:1
+   ============================================================ */
 :root {
   --bg: #ffffff;
-  --surface: #f6f7f9;
-  --fg: #0f172a;
-  --muted: #475569;
+  --surface: #f6f8fb;
+  --surface-2: #eef2f7;
+  --fg: #0b1220;
+  --muted: #4b5567;
   --line: #e2e8f0;
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --accent-soft: #ccfbf1;
+  --line-strong: #cbd5e1;
+  --accent: #0e7490;
+  --accent-hover: #155e75;
+  --accent-2: #6d28d9;
+  --accent-soft: #e6f6fa;
   --on-accent: #ffffff;
+  --glow: rgb(6 182 212 / 0.16);
+  --glow-2: rgb(139 92 246 / 0.13);
+  --grid: rgb(15 23 42 / 0.06);
   color-scheme: light;
+}
+
+/* Dark tokens, shared by the no-JS fallback and the explicit theme. */
+[data-theme="dark"] {
+  --bg: #070b14;
+  --surface: #0d1422;
+  --surface-2: #121b2d;
+  --fg: #e6ebf3;
+  --muted: #9aa6b8;
+  --line: #1c2638;
+  --line-strong: #2a3850;
+  --accent: #22d3ee;
+  --accent-hover: #67e8f9;
+  --accent-2: #a78bfa;
+  --accent-soft: #0b2530;
+  --on-accent: #04141a;
+  --glow: rgb(34 211 238 / 0.14);
+  --glow-2: rgb(167 139 250 / 0.12);
+  --grid: rgb(148 163 184 / 0.07);
+  color-scheme: dark;
 }
 
 /* No-JS fallback: follow the OS preference unless a theme was chosen. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0b1120;
-    --surface: #111a2e;
-    --fg: #e2e8f0;
-    --muted: #94a3b8;
-    --line: #1e293b;
-    --accent: #5eead4;
-    --accent-hover: #99f6e4;
-    --accent-soft: #134e4a;
-    --on-accent: #042f2e;
+    --bg: #070b14;
+    --surface: #0d1422;
+    --surface-2: #121b2d;
+    --fg: #e6ebf3;
+    --muted: #9aa6b8;
+    --line: #1c2638;
+    --line-strong: #2a3850;
+    --accent: #22d3ee;
+    --accent-hover: #67e8f9;
+    --accent-2: #a78bfa;
+    --accent-soft: #0b2530;
+    --on-accent: #04141a;
+    --glow: rgb(34 211 238 / 0.14);
+    --glow-2: rgb(167 139 250 / 0.12);
+    --grid: rgb(148 163 184 / 0.07);
     color-scheme: dark;
   }
-}
-
-[data-theme="dark"] {
-  --bg: #0b1120;
-  --surface: #111a2e;
-  --fg: #e2e8f0;
-  --muted: #94a3b8;
-  --line: #1e293b;
-  --accent: #5eead4;
-  --accent-hover: #99f6e4;
-  --accent-soft: #134e4a;
-  --on-accent: #042f2e;
-  color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
+  --color-accent-2: var(--accent-2);
   --color-accent-soft: var(--accent-soft);
   --color-on-accent: var(--on-accent);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-space-grotesk), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* ---------- Base ---------- */
+/* ============================================================
+   Base
+   ============================================================ */
 html {
   scroll-behavior: smooth;
-  /* keep anchored headings clear of the sticky header */
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 5rem; /* keep anchored headings clear of the sticky header */
 }
 
 body {
   background: var(--bg);
   color: var(--fg);
   transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 ::selection {
   background: var(--accent-soft);
+  color: var(--fg);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
-/* ---------- Scroll reveal ----------
-   Content is only hidden when JS is running (html.js, set by the inline
-   script), so nothing disappears for no-JS visitors or crawlers. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+/* ============================================================
+   Components
+   ============================================================ */
+@layer components {
+  /* Cyan → violet gradient text (both ends meet AA on their background). */
+  .text-gradient {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Cards: lift, accent border and soft glow on hover. */
+  .card {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    border-radius: 1rem;
+    transition:
+      transform 0.25s ease,
+      border-color 0.25s ease,
+      box-shadow 0.25s ease,
+      background-color 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in oklab, var(--accent) 45%, var(--line));
+    box-shadow:
+      0 10px 30px -12px var(--glow),
+      0 0 0 1px color-mix(in oklab, var(--accent) 12%, transparent);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease,
+      background-position 0.4s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .btn:active {
+    transform: translateY(1px) scale(0.98);
+  }
+  .btn-primary {
+    color: var(--on-accent);
+    background-image: linear-gradient(110deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent) 100%);
+    background-size: 200% 100%;
+    background-position: 0% 0;
+    box-shadow: 0 6px 20px -8px var(--glow);
+  }
+  .btn-primary:hover {
+    background-position: 100% 0;
+    box-shadow: 0 10px 28px -8px var(--glow-2);
+    transform: translateY(-1px);
+  }
+  .btn-ghost {
+    color: var(--fg);
+    border: 1px solid var(--line-strong);
+    background: color-mix(in oklab, var(--bg) 70%, transparent);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--surface);
+    transform: translateY(-1px);
+  }
+  .btn .btn-arrow {
+    transition: transform 0.2s ease;
+  }
+  .btn:hover .btn-arrow {
+    transform: translateX(3px);
+  }
+
+  /* Skill badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    border-radius: 0.625rem;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--fg);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .badge:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--accent) 50%, var(--line));
+    box-shadow: 0 6px 16px -10px var(--glow);
+  }
+  .badge-sm {
+    gap: 0.375rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    background: transparent;
+  }
+
+  /* Brand logos follow the theme (see TechLogos.tsx). */
+  .tech-logo {
+    fill: var(--logo-light);
+  }
+  [data-theme="dark"] .tech-logo {
+    fill: var(--logo-dark);
+  }
+
+  /* Icon tile used in section headings */
+  .icon-tile {
+    display: inline-flex;
+    height: 2.5rem;
+    width: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in oklab, var(--accent) 25%, var(--line));
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
 }
 
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+/* ============================================================
+   Hero background (decorative, CSS-only, transform/opacity only)
+   ============================================================ */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 30%, transparent 75%);
 }
 
-/* ---------- Hero entrance ----------
-   CSS-only and transform-only: the hero is visible from the first paint
-   (no JS, no opacity: 0), so it never delays Largest Contentful Paint. */
+/* Two soft colour fields that slowly drift. Radial gradients instead of
+   filter: blur() keep this cheap to paint. */
+.hero-aurora {
+  position: absolute;
+  inset: -20% -10% auto -10%;
+  height: 120%;
+  background:
+    radial-gradient(40% 45% at 30% 30%, var(--glow), transparent 70%),
+    radial-gradient(35% 40% at 70% 20%, var(--glow-2), transparent 70%);
+  animation: aurora 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-3%, 5%, 0) scale(1.02);
+  }
+}
+
+/* "Data pipelines": faint lines with packets travelling along them.
+   Kept to the empty right side (md+) so nothing moves behind the text. */
+.pipes {
+  display: none;
+}
+@media (min-width: 768px) {
+  .pipes {
+    display: block;
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent 50%, black 72%);
+  }
+}
+.pipe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  overflow: hidden;
+  background: linear-gradient(90deg, transparent, var(--grid) 15%, var(--grid) 85%, transparent);
+}
+.pipe::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 1px;
+  width: 120px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.7;
+  transform: translateX(-140px);
+  animation: packet var(--dur, 7s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+.pipe-alt::after {
+  background: linear-gradient(90deg, transparent, var(--accent-2), transparent);
+}
+
+@keyframes packet {
+  to {
+    transform: translateX(100vw);
+  }
+}
+
+/* Terminal-style caret after the hero title. */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.5ch;
+  height: 0.9em;
+  margin-left: 0.15em;
+  vertical-align: -0.08em;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Hero entrance: transform-only, so the hero is visible from the first paint
+   and never delays Largest Contentful Paint. */
 @keyframes rise {
   from {
     transform: translateY(14px);
   }
 }
-
 .rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
 
+/* Current-role marker on the timeline (the element itself is positioned
+   by utilities; ::after is the expanding ring). */
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--accent);
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   Scroll reveal (below the fold only)
+   Hidden only when JS runs (html.js), so no-JS visitors and crawlers
+   always see content. `--d` staggers siblings.
+   ============================================================ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: calc(var(--d, 0) * 80ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reading progress bar: CSS scroll-driven animation where supported. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ============================================================
+   Reduced motion: stop every looping/decorative animation outright
+   (shortening alone would make infinite loops flicker).
+   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -123,8 +444,28 @@ body {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .hero-aurora,
+  .pipe::after,
+  .caret::after,
+  .pulse-dot::after,
+  .rise {
+    animation: none !important;
+  }
+  .pipe::after,
+  .pulse-dot::after,
+  .scroll-progress {
+    display: none !important;
+  }
+  .card-hover:hover,
+  .badge:hover,
+  .btn:hover,
+  .btn:active {
+    transform: none;
   }
   .js [data-reveal] {
     opacity: 1;

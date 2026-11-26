@@ -1,13 +1,19 @@
 import { profile } from "@/data/profile";
 import { formatRange } from "@/lib/dates";
 import { Duration } from "../Duration";
+import { BriefcaseIcon, MapPinIcon } from "../Icons";
 import { Section } from "../Section";
-import { Tag } from "../Tag";
+import { TechBadge } from "../TechBadge";
 
 export function Experience({ index }: { index: number }) {
   return (
-    <Section id="experience" title="Experience" index={index}>
-      <ol className="relative space-y-12 border-l border-line pl-8 sm:pl-10">
+    <Section id="experience" title="Experience" index={index} icon={BriefcaseIcon}>
+      <ol className="relative space-y-8 pl-6 sm:pl-10">
+        {/* timeline rail */}
+        <span
+          aria-hidden="true"
+          className="absolute bottom-2 left-[5px] top-2 w-px bg-gradient-to-b from-accent via-line-strong to-transparent"
+        />
         {profile.experience.map((job, i) => {
           const current = job.end === null;
           return (
@@ -15,41 +21,59 @@ export function Experience({ index }: { index: number }) {
               {/* timeline marker */}
               <span
                 aria-hidden="true"
-                className={`absolute -left-[calc(2rem+6.5px)] top-1.5 h-3 w-3 rounded-full ring-4 ring-bg sm:-left-[calc(2.5rem+6.5px)] ${
-                  current ? "bg-accent" : "bg-line"
+                className={`absolute -left-6 top-7 h-[11px] w-[11px] rounded-full ring-4 ring-bg sm:-left-10 ${
+                  current ? "pulse-dot bg-accent" : "bg-line-strong"
                 }`}
               />
 
-              <h3 className="text-xl font-semibold text-fg">
-                {job.role} <span className="text-muted">at</span>{" "}
-                <span className="text-accent">{job.company}</span>
-              </h3>
+              <article className="card card-hover p-5 sm:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
+                  <h3 className="text-xl font-semibold text-fg">
+                    {job.role} <span className="font-normal text-muted">at</span>{" "}
+                    <span className="text-accent">{job.company}</span>
+                  </h3>
+                  {current && (
+                    <span className="rounded-full border border-accent/30 bg-accent-soft px-2.5 py-0.5 font-mono text-xs text-accent">
+                      Current
+                    </span>
+                  )}
+                </div>
 
-              <p className="mt-1 flex flex-wrap gap-x-2 text-sm text-muted">
-                <time dateTime={job.start}>{formatRange(job.start, job.end)}</time>
-                <span aria-hidden="true">·</span>
-                <Duration id={`duration-${i}`} start={job.start} end={job.end} />
-                {job.location && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{job.location}</span>
-                  </>
-                )}
-              </p>
+                <p className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-xs text-muted">
+                  <time dateTime={job.start}>{formatRange(job.start, job.end)}</time>
+                  <span aria-hidden="true">·</span>
+                  <Duration id={`duration-${i}`} start={job.start} end={job.end} />
+                  {job.location && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPinIcon width={12} height={12} />
+                        {job.location}
+                      </span>
+                    </>
+                  )}
+                </p>
 
-              <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-accent">
-                {job.bullets.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-
-              {job.tech && job.tech.length > 0 && (
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label={`Technologies used at ${job.company}`}>
-                  {job.tech.map((t) => (
-                    <Tag key={t}>{t}</Tag>
+                <ul className="mt-5 space-y-2.5 leading-relaxed text-muted">
+                  {job.bullets.map((b) => (
+                    <li key={b} className="relative pl-5">
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-[0.7em] h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-accent"
+                      />
+                      {b}
+                    </li>
                   ))}
                 </ul>
-              )}
+
+                {job.tech && job.tech.length > 0 && (
+                  <ul className="mt-6 flex flex-wrap gap-2" aria-label={`Technologies used at ${job.company}`}>
+                    {job.tech.map((t) => (
+                      <TechBadge key={t} name={t} size="sm" />
+                    ))}
+                  </ul>
+                )}
+              </article>
             </li>
           );
         })}
