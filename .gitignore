@@ -21,3 +21,8 @@ npm-debug.log*
 
 # private source document (contains phone number)
 docs/linkedin.pdf
+
+# misc
+*.pem
+.vercel
+/coverage
