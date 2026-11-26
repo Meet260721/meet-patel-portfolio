@@ -62,13 +62,16 @@ Copy [`.env.example`](.env.example) to `.env.local` for local development (git-i
 | Variable | Purpose | Required |
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | Claude API key for the assistant. **Server-only**: never prefix it with `NEXT_PUBLIC_`, which would ship it to every visitor's browser. Create one at [console.anthropic.com](https://console.anthropic.com/settings/keys). | For the chat. Without it the site works and the chat replies that it's unavailable. |
-| `NEXT_PUBLIC_SITE_URL` | Public URL of the site (no trailing slash), used for canonical links, Open Graph tags, sitemap and robots.txt. | Yes in production. Defaults to `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the site (no trailing slash), used for canonical links, Open Graph tags, sitemap and robots.txt. Also the only origin allowed to call the chat API. | Yes in production. Defaults to `http://localhost:3000`. |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Upstash Redis for persistent rate limits (Vercel's Upstash integration sets `KV_REST_API_URL` / `KV_REST_API_TOKEN`, which also work). | On Vercel, yes: without them the chat stays off. Locally optional (in-memory limits). |
+| `CHAT_GLOBAL_DAILY_LIMIT` | Site-wide cap on chat messages per day. | Optional, default 500. |
+| `RATE_LIMIT_SALT` | Random string mixed into hashed visitor IPs. | Optional. |
 
 ### The AI assistant
 
 - **Code**: the widget is [`src/components/ChatWidget.tsx`](src/components/ChatWidget.tsx); the API route is [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts); the system prompt is built from `profile.ts` in [`src/lib/assistant.ts`](src/lib/assistant.ts).
 - **Model**: `claude-sonnet-5-5` with low effort and no extended thinking (short factual answers), `max_tokens` 400, a 20 s timeout, and the profile prompt cached between requests.
-- **Limits**: 500 characters per message, last 10 messages sent, generic error messages.
+- **Limits**: 500 characters per message, last 10 messages (6,000 characters) sent, 16 KB request body.
 - **Cost**: a typical question sends about 3,000 input tokens (mostly the profile, cached after the first question) and gets back under 300 output tokens: roughly 0.3–0.9 US cents per question at Sonnet 5.5 prices. Set a monthly spend limit in the Anthropic Console.
 
 ## Use this template with your own data
@@ -93,13 +96,24 @@ Copy [`.env.example`](.env.example) to `.env.local` for local development (git-i
 The favicon (your initials), Open Graph image, page title, sitemap and
 structured data are all generated from `profile.ts`. There is nothing else to edit.
 
+## Security
+
+- **API key**: `ANTHROPIC_API_KEY` is read only in the server route; it never has a `NEXT_PUBLIC_` prefix and never reaches the browser bundle.
+- **Rate limits** (Upstash Redis, persistent across serverless instances): 10 messages per minute and 50 per day per visitor, plus a site-wide daily cap (default 500). Visitor IPs are hashed. Exceeding a limit returns `429` with a friendly message and `Retry-After`. On Vercel the chat refuses to run without the rate-limit store.
+- **Request checks**: POST only; `Origin` must be the site itself; `Content-Type: application/json`; body ≤ 16 KB; a hidden honeypot field catches simple bots without calling the model.
+- **Model guardrails**: answers only about the profile, declines other tasks, never reveals its instructions; `max_tokens` 400; 20 s timeout.
+- **Errors and logs**: generic error messages, no stack traces; logs contain only error types and status codes, never keys or message text.
+- **Headers**: Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, Strict-Transport-Security and Cross-Origin-Opener-Policy on every response. The CSP allows inline scripts because the page is prerendered (a nonce-based CSP would force per-request rendering); everything else is same-origin only, and chat replies are rendered as text, never HTML.
+- **Optional bot protection**: add [Vercel BotID](https://vercel.com/docs/botid) (invisible) or [Cloudflare Turnstile](https://www.cloudflare.com/products/turnstile/) for stronger protection against automated abuse.
+
 ## Deployment
 
 The site runs on [Vercel](https://vercel.com) as a standard Next.js app. The page itself is prerendered; the assistant needs a server for its API route, so static hosts such as GitHub Pages can't run the chat.
 
 1. Import the repository at [vercel.com/new](https://vercel.com/new). The Next.js preset is detected automatically.
-2. Under **Environment Variables**, add `ANTHROPIC_API_KEY` and `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-project.vercel.app`).
-3. Deploy. Later pushes to `main` redeploy automatically.
+2. Add an Upstash Redis database (Vercel → **Storage** → Marketplace → Upstash, or a free database at [console.upstash.com](https://console.upstash.com)).
+3. Under **Environment Variables**, add `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-project.vercel.app`) and, unless the Upstash integration added them, `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`.
+4. Deploy. Later pushes to `main` redeploy automatically.
 
 ## Project structure
 

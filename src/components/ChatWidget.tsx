@@ -22,6 +22,8 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
   const [turns, setTurns] = useState<Turn[]>([]);
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
+  // Honeypot: real visitors never see or fill this; simple bots often do.
+  const [website, setWebsite] = useState("");
 
   const panelId = useId();
   const titleId = useId();
@@ -60,6 +62,7 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: history.slice(-maxHistory).map(({ role, content }) => ({ role, content })),
+          website,
         }),
       });
       const data = (await res.json().catch(() => ({}))) as { reply?: string; error?: string };
@@ -194,6 +197,20 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
 
         {/* composer */}
         <form onSubmit={onSubmit} className="border-t border-line p-3">
+          {/* Honeypot: hidden from people and assistive tech, skipped by keyboard. */}
+          <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+            <label>
+              Website
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </label>
+          </div>
           <label htmlFor={inputId} className="sr-only">
             Your question about {firstName}
           </label>

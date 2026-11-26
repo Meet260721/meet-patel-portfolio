@@ -71,3 +71,7 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
   `images.imageSizes` + `deviceSizes` in next.config.ts and the script.
 - The published photo is mirrored (faces left, toward the hero text): regenerate with
   `scripts/optimize-photo.sh assets/profile-mirrored.png` (made via `sips --flip horizontal`).
+- Chat security (Phase 2): checks in `src/app/api/chat/route.ts` run cheapest-first (origin,
+  content type, 16 KB body, honeypot, validation, rate limit). Rate limits live in
+  `src/lib/security/rateLimit.ts` (Upstash; fail closed on Vercel, in-memory locally).
+  Security headers + CSP are in next.config.ts; keep chat output rendered as text, never HTML.
