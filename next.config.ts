@@ -1,20 +1,15 @@
 import type { NextConfig } from "next";
 
 /**
- * Static export: `npm run build` writes a fully static site to `out/`.
- *
- * NEXT_PUBLIC_BASE_PATH is only needed for GitHub Pages project sites
- * (e.g. "/my-repo"). Leave it empty for Vercel or a custom domain.
+ * Standard Next.js server build, deployed on Vercel. (The site was a static
+ * export until the AI assistant added an API route, which needs a server.)
+ * The home page and metadata files are still prerendered at build time;
+ * only /api/chat runs per request.
  */
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
-
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath,
-  trailingSlash: true,
-  // Static export has no image server: next/image uses pre-sized files
-  // (scripts/optimize-photo.sh) through a custom loader. Keep these widths in
-  // sync with that script so srcset only lists files that exist.
+  // Pre-sized WebP files (scripts/optimize-photo.sh) served through a tiny
+  // custom loader: no per-request image processing. Keep these widths in sync
+  // with that script so srcset only lists files that exist.
   images: {
     loader: "custom",
     loaderFile: "./src/lib/imageLoader.ts",

@@ -9,14 +9,14 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
    (node_modules, .next, out, .env*); this file records the brief.
 2. **Data**: all personal data lives in `src/data/profile.ts` (typed).
    Components read only from that file. No personal details hard-coded anywhere else.
-3. **Site**: Next.js (App Router) + TypeScript + Tailwind CSS, static export.
+3. **Site**: Next.js (App Router) + TypeScript + Tailwind CSS (static export until the AI assistant; now a standard Vercel deployment).
    Sections: Hero (name, title, CTAs) → About → Experience timeline → Projects
    cards → Skills → Education → Contact (email, LinkedIn, GitHub) + Resume download.
    Responsive, dark/light mode, subtle animations, clean modern design.
    Accessible (semantic HTML, alt text, keyboard nav, contrast). SEO: title, meta
    description, Open Graph image, favicon, sitemap. Target Lighthouse 90+ everywhere.
 4. **Local**: `npm run dev` serves on http://localhost:3000; `npm run build` must pass.
-5. **Release prep**: config for Vercel or GitHub Pages (do not deploy). README with
+5. **Release prep**: config for Vercel (GitHub Pages dropped: it can't run the chat API). Do not deploy without asking. README with
    screenshot, features, tech stack, setup, "Use this template with your own data".
    MIT LICENSE. `src/data/profile.example.ts` with placeholder data.
 
@@ -34,6 +34,11 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
   (checked at build time). Never serve the LinkedIn PDF.
 - **Site URL**: `NEXT_PUBLIC_SITE_URL`, falling back to `http://localhost:3000`.
   Documented in `.env.example` and README.
+- **AI assistant** ("Ask about Meet"): `/api/chat` calls `claude-sonnet-5-5` with `ANTHROPIC_API_KEY`
+  (server-only, `.env.local` / Vercel env). Answers only from `profile.ts` (`src/lib/assistant.ts`).
+  Never use a `NEXT_PUBLIC_` key. Phase plan for this feature: 1 assistant, 2 security hardening
+  (required before deploy), 3 audit, 4 projects/extras, 5 polish/tests/CI, 6 deploy, 7 LinkedIn post.
+- Never commit `.env*` (except `.env.example`), PDFs, `.idea/` or `docs/linkedin-post/`.
 - **Headline**: hero shows "Data Engineer"; experience shows "Data Engineer at Teresa Pharma LLC".
 - Section with no data (e.g. certifications) is hidden.
 - No animation/theme libraries: theme toggle and reveal animations are hand-written;
@@ -43,13 +48,12 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
 
 - Next.js 16 — APIs differ from older versions; read `node_modules/next/dist/docs/`
   before using an unfamiliar API (see AGENTS.md).
-- Commands: `npm run dev` (port 3000), `npm run build` (static export to `out/`), `npm run lint`.
-- Under `output: "export"`, every route handler / metadata route needs
-  `export const dynamic = "force-static"`.
+- Commands: `npm run dev` (port 3000), `npm run build`, `npm start` (serves the build), `npm run lint`.
+- Metadata routes (og-image, favicons, sitemap, robots) keep `export const dynamic = "force-static"`
+  so they are prerendered; only `/api/chat` is dynamic.
 - OG image and favicons are route handlers in folders named `*.png` so the exported
   files have a real extension (static hosts infer content-type from it).
-- Absolute URLs use `siteUrl` (`src/lib/site.ts`); paths into `public/` go through
-  `asset()` so they work with a GitHub Pages base path.
+- Absolute URLs use `siteUrl` (`src/lib/site.ts`).
 - Above-the-fold content must not depend on JS to become visible (LCP). Use the
   CSS `.rise` animation in the hero; `data-reveal` only below the fold.
 - Keep the tokens in `globals.css` at WCAG AA contrast in both themes.

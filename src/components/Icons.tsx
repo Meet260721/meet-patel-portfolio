@@ -227,3 +227,16 @@ export const CubeIcon = (p: IconProps) => (
     <path d="m4 7.5 8 4.5 8-4.5M12 12v9" />
   </Stroke>
 );
+
+export const ChatIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" />
+    <path d="M8.5 10.5h7M8.5 13.5h4.5" />
+  </Stroke>
+);
+
+export const SparkleIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.4 2.4M15.3 15.3l2.4 2.4M6.3 17.7l2.4-2.4M15.3 8.7l2.4-2.4" />
+  </Stroke>
+);

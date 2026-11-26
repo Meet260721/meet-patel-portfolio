@@ -10,6 +10,8 @@ import { Skills } from "@/components/sections/Skills";
 import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 import { LogoSprite } from "@/components/TechLogos";
+import { ChatWidget } from "@/components/ChatWidget";
+import { CHAT_LIMITS, starterQuestions } from "@/lib/assistant";
 
 /** schema.org Person data for search engines. */
 function personJsonLd() {
@@ -52,6 +54,12 @@ export default function Home() {
       {visible("skills") && <Skills index={n("skills")} />}
       {visible("education") && <Education index={n("education")} />}
       <Contact index={n("contact")} showResume={showResume} />
+      <ChatWidget
+        firstName={profile.name.split(/\s+/)[0]}
+        starters={starterQuestions()}
+        maxChars={CHAT_LIMITS.maxMessageChars}
+        maxHistory={CHAT_LIMITS.maxHistory}
+      />
     </>
   );
 }

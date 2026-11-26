@@ -1,7 +1,8 @@
 # Meet Patel — Portfolio
 
 Personal portfolio website: a fast, accessible, single-page site built with
-Next.js and Tailwind CSS and exported as plain static files.
+Next.js and Tailwind CSS, with an AI assistant that answers recruiter questions
+from the profile data. Deployed on Vercel.
 
 All content comes from one typed data file, so you can **reuse it as a
 template** by swapping in your own data ([see below](#use-this-template-with-your-own-data)).
@@ -15,12 +16,13 @@ template** by swapping in your own data ([see below](#use-this-template-with-you
 - **Data-driven**: every piece of content lives in [`src/data/profile.ts`](src/data/profile.ts). Components contain no personal details.
 - **Sections**: Hero with call-to-action buttons, About with headline stats, Experience timeline, Projects cards, Skills, Education and Certifications, Contact.
 - **Hides what you don't use**: sections with no data (e.g. no projects yet) are left out of the page and the navigation. The résumé buttons appear only when `public/resume.pdf` exists.
+- **"Ask about Meet" AI assistant**: a chat widget that answers visitor questions using only `profile.ts`, through a server-side API route that calls Claude (`claude-sonnet-5-5`). The API key stays on the server; answers are short, on-topic and never invented.
 - **Dark and light mode**: follows the OS setting by default and remembers a manual choice. The theme is set before the first paint, so pages never flash the wrong colours.
 - **Techy visual design**: cyan → violet palette, Space Grotesk headings with JetBrains Mono labels, an animated hero background (drifting glow, grid and "data pipeline" packets), icons for every section, and skill badges with tech logos.
 - **Subtle animations**: CSS hero entrance, staggered scroll-reveal, hover lift on cards, badges and buttons, and a reading-progress bar. Every animation stops completely for users who prefer reduced motion.
 - **Accessible**: semantic landmarks, skip link, keyboard-operable mobile menu, visible focus styles, WCAG AA contrast in both themes.
 - **SEO**: title and meta description, canonical URL, Open Graph and Twitter cards with a generated 1200×630 image, favicons, `sitemap.xml`, `robots.txt`, and schema.org `Person` JSON-LD.
-- **Fast**: static HTML with no runtime server. Job durations for current roles update in the visitor's browser, so they stay accurate between deploys.
+- **Fast**: the page is prerendered at build time; only the chat API runs on the server. Job durations for current roles update in the visitor's browser, so they stay accurate between deploys.
 - **Lighthouse 100 / 100 / 100 / 100** (Performance, Accessibility, Best Practices, SEO) on mobile and desktop, measured against a local production build served with gzip.
 
 ## Tech stack
@@ -30,6 +32,7 @@ template** by swapping in your own data ([see below](#use-this-template-with-you
 - [Tailwind CSS v4](https://tailwindcss.com)
 - [`next/og`](https://nextjs.org/docs/app/api-reference/functions/image-response) for the Open Graph image and favicons
 - [`next/font`](https://nextjs.org/docs/app/api-reference/components/font) with self-hosted Geist fonts
+- [Anthropic TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript) for the assistant (server-side only)
 - Fonts: [Geist](https://vercel.com/font), [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), all via `next/font`
 - Tech logos: a few paths copied from [Simple Icons](https://simpleicons.org) (CC0) into `src/components/TechLogos.tsx`
 - No UI, icon, animation or theme libraries: everything else is hand-written.
@@ -48,20 +51,25 @@ npm run dev          # http://localhost:3000
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload at http://localhost:3000 |
-| `npm run build` | Production build: writes the static site to `out/` |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build at http://localhost:3000 (run `npm run build` first) |
 | `npm run lint` | ESLint |
-
-To preview the production build, serve the `out/` folder with any static file
-server, e.g. `python3 -m http.server 3000 -d out`.
 
 ### Environment variables
 
-Copy [`.env.example`](.env.example) to `.env.local`. Both values are read at **build** time.
+Copy [`.env.example`](.env.example) to `.env.local` for local development (git-ignored), and set the same variables on Vercel.
 
-| Variable | Purpose | Default |
+| Variable | Purpose | Required |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public URL of the site, used for canonical links, Open Graph tags, sitemap and robots.txt. No trailing slash. For a GitHub Pages project site, include the repo path: `https://<user>.github.io/<repo>`. | `http://localhost:3000` |
-| `NEXT_PUBLIC_BASE_PATH` | Only for GitHub Pages **project** sites: the repo path, e.g. `/portfolio`. Leave empty elsewhere. | empty |
+| `ANTHROPIC_API_KEY` | Claude API key for the assistant. **Server-only**: never prefix it with `NEXT_PUBLIC_`, which would ship it to every visitor's browser. Create one at [console.anthropic.com](https://console.anthropic.com/settings/keys). | For the chat. Without it the site works and the chat replies that it's unavailable. |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the site (no trailing slash), used for canonical links, Open Graph tags, sitemap and robots.txt. | Yes in production. Defaults to `http://localhost:3000`. |
+
+### The AI assistant
+
+- **Code**: the widget is [`src/components/ChatWidget.tsx`](src/components/ChatWidget.tsx); the API route is [`src/app/api/chat/route.ts`](src/app/api/chat/route.ts); the system prompt is built from `profile.ts` in [`src/lib/assistant.ts`](src/lib/assistant.ts).
+- **Model**: `claude-sonnet-5-5` with low effort and no extended thinking (short factual answers), `max_tokens` 400, a 20 s timeout, and the profile prompt cached between requests.
+- **Limits**: 500 characters per message, last 10 messages sent, generic error messages.
+- **Cost**: a typical question sends about 3,000 input tokens (mostly the profile, cached after the first question) and gets back under 300 output tokens: roughly 0.3–0.9 US cents per question at Sonnet 5.5 prices. Set a monthly spend limit in the Anthropic Console.
 
 ## Use this template with your own data
 
@@ -87,27 +95,11 @@ structured data are all generated from `profile.ts`. There is nothing else to ed
 
 ## Deployment
 
-`npm run build` produces a fully static site in `out/`, which any static host can serve.
+The site runs on [Vercel](https://vercel.com) as a standard Next.js app. The page itself is prerendered; the assistant needs a server for its API route, so static hosts such as GitHub Pages can't run the chat.
 
-### Vercel
-
-1. Import the repository at [vercel.com/new](https://vercel.com/new). The Next.js framework preset is detected automatically.
-2. Add the environment variable `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-project.vercel.app` or your custom domain).
-3. Deploy.
-
-### GitHub Pages
-
-A ready-made workflow is in [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml).
-
-1. Push the repository to GitHub.
-2. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. Go to **Actions → Deploy to GitHub Pages → Run workflow**.
-
-The workflow detects the right base path and site URL on its own: `/` for a
-`<user>.github.io` repo, `/<repo>` for any other. For a custom domain, add a
-repository variable `SITE_URL` (Settings → Secrets and variables → Actions →
-Variables). The workflow runs only when started by hand; to deploy on every
-push to `main`, uncomment the `push` trigger in the workflow file.
+1. Import the repository at [vercel.com/new](https://vercel.com/new). The Next.js preset is detected automatically.
+2. Under **Environment Variables**, add `ANTHROPIC_API_KEY` and `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-project.vercel.app`).
+3. Deploy. Later pushes to `main` redeploy automatically.
 
 ## Project structure
 
@@ -117,17 +109,18 @@ src/
 │   ├── layout.tsx              # <html>, metadata, theme script, header/footer
 │   ├── page.tsx                # composes the sections + JSON-LD
 │   ├── globals.css             # design tokens, animations
+│   ├── api/chat/route.ts       # AI assistant endpoint (server-only)
 │   ├── og-image.png/route.tsx  # Open Graph image (built at build time)
 │   ├── favicon.png/ …          # favicons from your initials
 │   ├── sitemap.ts, robots.ts
 ├── components/
 │   ├── sections/               # Hero, About, Experience, Projects, Skills, Education, Contact
-│   └── …                       # Header, ThemeToggle, MobileNav, Section, Icons, …
+│   └── …                       # ChatWidget, Header, ThemeToggle, MobileNav, Section, Icons, …
 ├── data/
 │   ├── types.ts                # the Profile type
 │   ├── profile.ts              # ← your content
 │   └── profile.example.ts      # placeholder content for template users
-└── lib/                        # dates, site URL, section visibility helpers
+└── lib/                        # assistant prompt, dates, site URL, image loader, helpers
 ```
 
 ## License
