@@ -40,7 +40,7 @@ export function currentMonth(now = new Date()): YearMonth {
   return `${now.getFullYear()}-${now.getMonth() + 1}` as YearMonth;
 }
 
-/** Year only, for compact education ranges: "2021 – 2023". */
-export function yearRange(start: YearMonth, end: YearMonth): string {
-  return `${parse(start)[0]} – ${parse(end)[0]}`;
+/** "2021-09" → "2021" */
+export function formatYear(ym: YearMonth): string {
+  return String(parse(ym)[0]);
 }
