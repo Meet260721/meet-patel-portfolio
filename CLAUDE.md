@@ -38,3 +38,18 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
 - Section with no data (e.g. certifications) is hidden.
 - No animation/theme libraries: theme toggle and reveal animations are hand-written;
   animations respect `prefers-reduced-motion`.
+
+## Working notes
+
+- Next.js 16 — APIs differ from older versions; read `node_modules/next/dist/docs/`
+  before using an unfamiliar API (see AGENTS.md).
+- Commands: `npm run dev` (port 3000), `npm run build` (static export to `out/`), `npm run lint`.
+- Under `output: "export"`, every route handler / metadata route needs
+  `export const dynamic = "force-static"`.
+- OG image and favicons are route handlers in folders named `*.png` so the exported
+  files have a real extension (static hosts infer content-type from it).
+- Absolute URLs use `siteUrl` (`src/lib/site.ts`); paths into `public/` go through
+  `asset()` so they work with a GitHub Pages base path.
+- Above-the-fold content must not depend on JS to become visible (LCP). Use the
+  CSS `.rise` animation in the hero; `data-reveal` only below the fold.
+- Keep the tokens in `globals.css` at WCAG AA contrast in both themes.
