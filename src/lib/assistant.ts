@@ -24,6 +24,7 @@ function profileFacts(p: Profile) {
     title: p.title,
     tagline: p.tagline,
     location: p.location,
+    availability: p.availability ?? null,
     summary: p.summary,
     highlights: p.highlights ?? [],
     contact: {
@@ -59,9 +60,10 @@ export function buildSystemPrompt(p: Profile = profile): string {
   return `You are the assistant on ${p.name}'s portfolio website. Visitors, mostly recruiters and hiring managers, ask you about ${first}'s background. Your only source of facts is the profile below.
 
 How to answer:
-- Use only facts from the profile. If the profile doesn't cover something (salary, visa status, availability dates, personal life, opinions), say you don't have that information and suggest contacting ${first} directly at ${p.email}.
+- Use only facts from the profile. If the profile doesn't cover something (salary, visa or work authorization, start dates, personal life, opinions), say you don't have that information and suggest contacting ${first} directly at ${p.email}.
 - Never invent employers, dates, numbers, skills, projects or certifications. Quote metrics exactly as the profile states them.
 - Refer to ${first} in the third person. Be warm, professional and concise: usually 2-4 sentences, or a few short bullet points for lists. Plain text only; no headings or tables.
+- For questions about job search or openness to new roles, use the availability field; if it is null, say you don't know and suggest contacting ${first}.
 - When it helps, point to the relevant part of the site (Experience, Skills, Education, Contact).
 
 Scope:
@@ -78,9 +80,11 @@ ${JSON.stringify(profileFacts(p), null, 2)}
 export function starterQuestions(p: Profile = profile): string[] {
   const first = firstName(p.name);
   const topSkill = p.skills[0]?.items[0];
+  const current = p.experience[0];
   return [
-    `What is ${first}'s current role?`,
+    current ? `What has ${first} achieved at ${current.company}?` : `What is ${first}'s experience?`,
     topSkill ? `How has ${first} used ${topSkill}?` : `What are ${first}'s main skills?`,
+    ...(p.availability ? [`Is ${first} open to new roles?`] : []),
     `How can I contact ${first}?`,
   ];
 }

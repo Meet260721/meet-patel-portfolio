@@ -1,9 +1,35 @@
 import { profile } from "@/data/profile";
 import { formatRange } from "@/lib/dates";
 import { Duration } from "../Duration";
-import { BriefcaseIcon, MapPinIcon } from "../Icons";
+import { BriefcaseIcon, ChevronDownIcon, MapPinIcon } from "../Icons";
 import { Section } from "../Section";
 import { TechBadge } from "../TechBadge";
+
+/** Bullets shown before "Show more"; list the strongest first in profile.ts. */
+const VISIBLE_BULLETS = 4;
+
+/** Figures like "~30%" or "25%", bolded so a skimming reader sees them first. */
+const METRIC = /(~?\d+(?:\.\d+)?%)/;
+
+function Bullet({ text }: { text: string }) {
+  return (
+    <li className="relative pl-5">
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-[0.7em] h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-accent"
+      />
+      {text.split(METRIC).map((part, i) =>
+        i % 2 === 1 ? (
+          <strong key={i} className="font-semibold text-fg">
+            {part}
+          </strong>
+        ) : (
+          part
+        ),
+      )}
+    </li>
+  );
+}
 
 export function Experience({ index }: { index: number }) {
   return (
@@ -55,16 +81,26 @@ export function Experience({ index }: { index: number }) {
                 </p>
 
                 <ul className="mt-5 space-y-2.5 leading-relaxed text-muted">
-                  {job.bullets.map((b) => (
-                    <li key={b} className="relative pl-5">
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-0 top-[0.7em] h-1.5 w-1.5 -translate-y-1/2 rounded-full bg-accent"
-                      />
-                      {b}
-                    </li>
+                  {job.bullets.slice(0, VISIBLE_BULLETS).map((b) => (
+                    <Bullet key={b} text={b} />
                   ))}
                 </ul>
+
+                {/* Native disclosure: works without JS, keyboard and screen-reader friendly. */}
+                {job.bullets.length > VISIBLE_BULLETS && (
+                  <details className="group mt-3">
+                    <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md text-sm font-medium text-accent hover:underline [&::-webkit-details-marker]:hidden">
+                      <ChevronDownIcon width={16} height={16} className="transition-transform group-open:rotate-180" />
+                      <span className="group-open:hidden">Show {job.bullets.length - VISIBLE_BULLETS} more</span>
+                      <span className="hidden group-open:inline">Show less</span>
+                    </summary>
+                    <ul className="mt-3 space-y-2.5 leading-relaxed text-muted">
+                      {job.bullets.slice(VISIBLE_BULLETS).map((b) => (
+                        <Bullet key={b} text={b} />
+                      ))}
+                    </ul>
+                  </details>
+                )}
 
                 {job.tech && job.tech.length > 0 && (
                   <ul className="mt-6 flex flex-wrap gap-2" aria-label={`Technologies used at ${job.company}`}>

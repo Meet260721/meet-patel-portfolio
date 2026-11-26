@@ -28,10 +28,25 @@ export interface Experience {
   /** End month, "YYYY-MM", or `null` for a current role. */
   end: YearMonth | null;
   location?: string;
-  /** One accomplishment per bullet. */
+  /**
+   * One accomplishment per bullet, strongest first: the first 4 are shown and
+   * the rest sit behind "Show more". Figures like "~30%" are bolded automatically.
+   */
   bullets: string[];
   /** Tools used in this role, shown as tags. */
   tech?: string[];
+}
+
+/** Job-search status, shown in the hero and known to the assistant. */
+export interface Availability {
+  /** Short status, e.g. "Open to new roles". */
+  status: string;
+  /** Roles being sought, e.g. ["Data Engineer", "Analytics Engineer"]. */
+  roles?: string[];
+  /** Where, e.g. "New York or remote". */
+  workplace?: string;
+  /** Extra detail for the assistant only, e.g. "Available to start in two weeks". */
+  notes?: string;
 }
 
 export interface Education {
@@ -74,6 +89,8 @@ export interface Profile {
   /** One-line pitch under the title in the hero. */
   tagline: string;
   location: string;
+  /** Omit to hide the "open to work" line. */
+  availability?: Availability;
   /**
    * Profile photo, as a path in public/ ending in ".webp", e.g. "/images/profile.webp".
    * The site loads sized variants next to it (profile-192/384/640.webp, made by

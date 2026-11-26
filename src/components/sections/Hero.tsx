@@ -10,6 +10,7 @@ import {
   LinkedInIcon,
   MailIcon,
   MapPinIcon,
+  SparkleIcon,
 } from "../Icons";
 import { TechMark } from "../TechBadge";
 
@@ -63,7 +64,10 @@ function ProfilePhoto({ src, alt }: { src: string; alt: string }) {
 }
 
 export function Hero({ showResume }: { showResume: boolean }) {
-  const { name, title, tagline, location, photo, email, links, resume } = profile;
+  const { name, title, tagline, location, availability, photo, email, links, resume } = profile;
+  const openTo = availability?.roles?.length
+    ? `Open to ${availability.roles.join(" / ")} roles`
+    : availability?.status;
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
@@ -87,13 +91,19 @@ export function Hero({ showResume }: { showResume: boolean }) {
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
           {photo && <ProfilePhoto src={photo} alt={name} />}
           <div className="min-w-0 md:flex-1">
-            <p
-              className="rise inline-flex items-center gap-2 rounded-full border border-line bg-bg/85 px-3 py-1 font-mono text-xs text-muted"
-              style={rise(0)}
-            >
-              <MapPinIcon width={14} height={14} className="text-accent" />
-              {location}
-            </p>
+            <div className="rise flex flex-wrap items-center gap-2" style={rise(0)}>
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-bg/85 px-3 py-1 font-mono text-xs text-muted">
+                <MapPinIcon width={14} height={14} className="text-accent" />
+                {location}
+              </p>
+              {openTo && (
+                <p className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-3 py-1 font-mono text-xs text-accent">
+                  <span aria-hidden="true" className="pulse-dot relative h-2 w-2 rounded-full bg-accent" />
+                  {openTo}
+                  {availability?.workplace && <span className="text-muted">· {availability.workplace}</span>}
+                </p>
+              )}
+            </div>
 
             <h1
               id="hero-heading"
@@ -146,11 +156,27 @@ export function Hero({ showResume }: { showResume: boolean }) {
                 </li>
               </ul>
             </div>
+
+            {/* Opens the chat widget (ChatWidget listens for clicks on [data-open-chat]). */}
+            <button
+              type="button"
+              data-open-chat
+              className="rise group mt-6 inline-flex items-center gap-2 rounded-md text-sm text-muted transition-colors hover:text-accent"
+              style={rise(5)}
+            >
+              <SparkleIcon width={16} height={16} className="text-accent" />
+              <span className="text-left">
+                <span className="hidden sm:inline">Questions? </span>
+                <span className="font-medium text-fg group-hover:text-accent">Ask my AI assistant</span> about my
+                experience
+              </span>
+              <ArrowRightIcon width={14} height={14} className="transition-transform group-hover:translate-x-0.5" />
+            </button>
           </div>
         </div>
 
         {coreStack.length > 0 && (
-          <div className="rise mt-14 flex flex-wrap items-center gap-x-5 gap-y-3" style={rise(5)}>
+          <div className="rise mt-14 flex flex-wrap items-center gap-x-5 gap-y-3" style={rise(6)}>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">Core stack</p>
             <ul className="flex flex-wrap items-center gap-2">
               {coreStack.map((s) => (

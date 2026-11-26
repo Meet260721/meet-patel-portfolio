@@ -31,6 +31,21 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
   const buttonRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  /** Element that opened the panel, so focus can return there on close. */
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  // Any element with [data-open-chat] (e.g. the hero hint) opens the panel.
+  useEffect(() => {
+    function onClick(e: MouseEvent) {
+      const trigger = (e.target as Element | null)?.closest?.("[data-open-chat]");
+      if (trigger instanceof HTMLElement) {
+        openerRef.current = trigger;
+        setOpen(true);
+      }
+    }
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   // Focus the input when the panel opens.
   useEffect(() => {
@@ -44,7 +59,8 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
 
   function close() {
     setOpen(false);
-    buttonRef.current?.focus();
+    (openerRef.current ?? buttonRef.current)?.focus();
+    openerRef.current = null;
   }
 
   async function ask(question: string) {
@@ -105,7 +121,11 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        onClick={() => (open ? close() : setOpen(true))}
+        onClick={() => {
+          if (open) return close();
+          openerRef.current = null;
+          setOpen(true);
+        }}
         className="btn btn-primary fixed bottom-5 right-5 z-40 h-12 px-5 shadow-lg"
       >
         {open ? <CloseIcon width={18} height={18} /> : <ChatIcon width={18} height={18} />}
