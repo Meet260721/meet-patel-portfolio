@@ -8,20 +8,28 @@ export function Education({ index }: { index: number }) {
 
   return (
     <Section id="education" title="Education" index={index}>
+      {/* One full-width card per row so long school names stay on one line
+          on tablet and desktop; years sit on the right from sm up. */}
       {education.length > 0 && (
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className="grid gap-4">
           {education.map((e) => (
-            <li key={`${e.school}-${e.start}`} data-reveal className="rounded-2xl border border-line bg-surface p-6">
-              <p className="font-mono text-sm text-muted">
+            <li
+              key={`${e.school}-${e.start}`}
+              data-reveal
+              className="flex flex-col gap-2 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+            >
+              <div className="min-w-0">
+                <h3 className="text-lg font-semibold text-fg">{e.school}</h3>
+                <p className="mt-1 text-muted">
+                  {e.degree}, {e.field}
+                </p>
+                {e.location && <p className="mt-1 text-sm text-muted">{e.location}</p>}
+              </div>
+              <p className="order-first shrink-0 font-mono text-sm text-muted sm:order-none">
                 <time dateTime={e.start}>{formatYear(e.start)}</time>
                 {" – "}
                 <time dateTime={e.end}>{formatYear(e.end)}</time>
               </p>
-              <h3 className="mt-2 text-lg font-semibold text-fg">{e.school}</h3>
-              <p className="mt-1 text-muted">
-                {e.degree}, {e.field}
-              </p>
-              {e.location && <p className="mt-1 text-sm text-muted">{e.location}</p>}
             </li>
           ))}
         </ul>

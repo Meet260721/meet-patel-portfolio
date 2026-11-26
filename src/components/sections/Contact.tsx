@@ -1,38 +1,52 @@
+import type { ComponentType, SVGProps } from "react";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/site";
 import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "../Icons";
 import { Section } from "../Section";
 
-function handle(url: string) {
-  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+interface Channel {
+  label: string;
+  /** Accessible name; starts with the visible label (WCAG 2.5.3). */
+  ariaLabel: string;
+  href: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  external: boolean;
 }
 
-export function Contact({ index, showResume }: { index: number; showResume: boolean }) {
-  const { email, links, resume } = profile;
+const buttonCls =
+  "group inline-flex items-center gap-1.5 rounded-full border border-line px-3.5 py-3 text-sm sm:gap-2.5 sm:px-5 font-semibold text-fg transition-colors hover:border-accent hover:text-accent";
 
-  const channels = [
-    { label: "Email", value: email, href: `mailto:${email}`, Icon: MailIcon, external: false },
-    links.linkedin && {
+export function Contact({ index, showResume }: { index: number; showResume: boolean }) {
+  const { name, email, links, resume } = profile;
+
+  // Addresses and URLs come from profile.ts; only the labels are shown.
+  const channels: Channel[] = [
+    {
+      label: "Email",
+      ariaLabel: `Email ${name}`,
+      href: `mailto:${email}`,
+      Icon: MailIcon,
+      external: false,
+    },
+  ];
+  if (links.linkedin) {
+    channels.push({
       label: "LinkedIn",
-      value: handle(links.linkedin),
+      ariaLabel: `LinkedIn profile of ${name} (opens in new tab)`,
       href: links.linkedin,
       Icon: LinkedInIcon,
       external: true,
-    },
-    links.github && {
+    });
+  }
+  if (links.github) {
+    channels.push({
       label: "GitHub",
-      value: handle(links.github),
+      ariaLabel: `GitHub profile of ${name} (opens in new tab)`,
       href: links.github,
       Icon: GitHubIcon,
       external: true,
-    },
-  ].filter(Boolean) as {
-    label: string;
-    value: string;
-    href: string;
-    Icon: typeof MailIcon;
-    external: boolean;
-  }[];
+    });
+  }
 
   return (
     <Section id="contact" title="Get in touch" index={index}>
@@ -41,31 +55,24 @@ export function Contact({ index, showResume }: { index: number; showResume: bool
         I&apos;ll get back to you as soon as I can.
       </p>
 
-      <ul className="mt-10 grid gap-4 sm:grid-cols-3">
-        {channels.map(({ label, value, href, Icon, external }) => (
-          <li key={label} data-reveal>
+      <ul data-reveal className="mt-10 flex flex-wrap gap-2 sm:gap-3" aria-label="Contact links">
+        {channels.map(({ label, ariaLabel, href, Icon, external }) => (
+          <li key={label}>
             <a
               href={href}
+              aria-label={ariaLabel}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group flex h-full items-center gap-4 rounded-2xl border border-line p-5 transition-colors hover:border-accent"
+              className={buttonCls}
             >
-              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-                <Icon />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-sm text-muted">{label}</span>
-                <span className="block font-medium text-fg [overflow-wrap:anywhere] group-hover:text-accent">
-                  {value}
-                </span>
-                {external && <span className="sr-only">(opens in new tab)</span>}
-              </span>
+              <Icon width={18} height={18} className="text-accent" />
+              {label}
             </a>
           </li>
         ))}
       </ul>
 
       {showResume && resume && (
-        <div data-reveal className="mt-8">
+        <div data-reveal className="mt-6">
           <a
             href={asset(resume)}
             download
