@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/site";
 import {
@@ -32,26 +33,25 @@ export function Hero({ showResume }: { showResume: boolean }) {
       />
 
       <div className="mx-auto max-w-5xl px-6 pb-24 pt-20 sm:pb-32 sm:pt-28">
-        <p data-reveal className="inline-flex items-center gap-1.5 text-sm text-muted">
+        <p className="rise inline-flex items-center gap-1.5 text-sm text-muted" style={{ "--i": 0 } as CSSProperties}>
           <MapPinIcon width={16} height={16} />
           {location}
         </p>
 
         <h1
           id="hero-heading"
-          data-reveal
-          className="mt-4 text-5xl font-bold tracking-tight text-fg sm:text-7xl"
+          className="rise mt-4 text-5xl font-bold tracking-tight text-fg sm:text-7xl" style={{ "--i": 1 } as CSSProperties}
         >
           {name}
         </h1>
-        <p data-reveal className="mt-3 text-2xl font-semibold text-accent sm:text-3xl">
+        <p className="rise mt-3 text-2xl font-semibold text-accent sm:text-3xl" style={{ "--i": 2 } as CSSProperties}>
           {title}
         </p>
-        <p data-reveal className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        <p className="rise mt-6 max-w-2xl text-lg leading-relaxed text-muted" style={{ "--i": 3 } as CSSProperties}>
           {tagline}
         </p>
 
-        <div data-reveal className="mt-10 flex flex-wrap items-center gap-3">
+        <div className="rise mt-10 flex flex-wrap items-center gap-3" style={{ "--i": 4 } as CSSProperties}>
           <a href="#contact" className={primaryBtn}>
             Get in touch
             <ArrowRightIcon width={16} height={16} />
@@ -67,7 +67,7 @@ export function Hero({ showResume }: { showResume: boolean }) {
           )}
         </div>
 
-        <ul data-reveal className="mt-8 flex items-center gap-1" aria-label="Profiles">
+        <ul className="rise mt-8 flex items-center gap-1" style={{ "--i": 5 } as CSSProperties} aria-label="Profiles">
           {links.github && (
             <li>
               <a href={links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)" className={iconLink}>
