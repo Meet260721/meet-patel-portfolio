@@ -1,0 +1,40 @@
+# CLAUDE.md
+
+Personal portfolio site for Meet Patel (Data Engineer). Built from the LinkedIn
+export at `docs/linkedin.pdf` (git-ignored: it contains private contact details).
+
+## Original brief
+
+1. **Organize**: LinkedIn PDF at `docs/linkedin.pdf`; git repo; `.gitignore`
+   (node_modules, .next, out, .env*); this file records the brief.
+2. **Data**: all personal data lives in `src/data/profile.ts` (typed).
+   Components read only from that file. No personal details hard-coded anywhere else.
+3. **Site**: Next.js (App Router) + TypeScript + Tailwind CSS, static export.
+   Sections: Hero (name, title, CTAs) → About → Experience timeline → Projects
+   cards → Skills → Education → Contact (email, LinkedIn, GitHub) + Resume download.
+   Responsive, dark/light mode, subtle animations, clean modern design.
+   Accessible (semantic HTML, alt text, keyboard nav, contrast). SEO: title, meta
+   description, Open Graph image, favicon, sitemap. Target Lighthouse 90+ everywhere.
+4. **Local**: `npm run dev` serves on http://localhost:3000; `npm run build` must pass.
+5. **Release prep**: config for Vercel or GitHub Pages (do not deploy). README with
+   screenshot, features, tech stack, setup, "Use this template with your own data".
+   MIT LICENSE. `src/data/profile.example.ts` with placeholder data.
+
+## Rules
+
+- Plan first; work in small steps; commit after each finished section.
+- Ask before adding any dependency beyond Next/React/Tailwind/TypeScript/ESLint.
+- Never push to GitHub (or deploy) without asking.
+
+## Decisions (confirmed by owner)
+
+- **Projects**: section exists but is hidden when `profile.projects` is empty.
+- **Phone**: never shown on the public site (not stored in profile.ts).
+- **Resume**: button links to `public/resume.pdf`; hidden if that file doesn't exist
+  (checked at build time). Never serve the LinkedIn PDF.
+- **Site URL**: `NEXT_PUBLIC_SITE_URL`, falling back to `http://localhost:3000`.
+  Documented in `.env.example` and README.
+- **Headline**: hero shows "Data Engineer"; experience shows "Data Engineer at Teresa Pharma LLC".
+- Section with no data (e.g. certifications) is hidden.
+- No animation/theme libraries: theme toggle and reveal animations are hand-written;
+  animations respect `prefers-reduced-motion`.
