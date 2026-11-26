@@ -12,6 +12,8 @@ export const profile: Profile = {
   title: "Software Engineer",
   tagline: "I design and build reliable, well-tested software that people enjoy using.",
   location: "Springfield, USA",
+  // Optional: run scripts/optimize-photo.sh path/to/photo.jpg, then set
+  // photo: "/images/profile.webp",
 
   // One string per paragraph in the About section.
   summary: [

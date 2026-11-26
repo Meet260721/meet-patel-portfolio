@@ -1,12 +1,30 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { profile } from "@/data/profile";
 
 const size = { width: 1200, height: 630 };
 export const dynamic = "force-static";
 
-/** Social preview card, rendered once at build time from profile.ts. */
+/**
+ * The profile photo as a data URL for the card, or null when there is none.
+ * Uses the small JPEG made by scripts/optimize-photo.sh ("profile.webp" →
+ * "profile-og.jpg"), since the OG renderer reads JPEG/PNG reliably.
+ */
+function photoDataUrl(): string | null {
+  if (!profile.photo) return null;
+  const file = join(process.cwd(), "public", profile.photo.replace(/\.webp$/, "-og.jpg"));
+  if (!existsSync(file)) return null;
+  return `data:image/jpeg;base64,${readFileSync(file).toString("base64")}`;
+}
+
+/**
+ * Social preview card, rendered once at build time from profile.ts.
+ * Shows the profile photo when one is set; otherwise falls back to text only.
+ */
 export function GET() {
-  const skills = profile.skills.flatMap((g) => g.items).slice(0, 6);
+  const photo = photoDataUrl();
+  const skills = profile.skills.flatMap((g) => g.items).slice(0, photo ? 4 : 6);
 
   return new ImageResponse(
     (
@@ -69,6 +87,27 @@ export function GET() {
             ))}
           </div>
         </div>
+        {photo && (
+          // Gradient ring around the circular photo
+          <div
+            style={{
+              display: "flex",
+              padding: 6,
+              borderRadius: 999,
+              backgroundImage: "linear-gradient(135deg, #22d3ee, #a78bfa)",
+              boxShadow: "0 30px 80px -20px rgba(167,139,250,0.45)",
+            }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- rendered by next/og, not the browser */}
+            <img
+              src={photo}
+              alt=""
+              width={320}
+              height={320}
+              style={{ borderRadius: 999, border: "6px solid #070b14", objectFit: "cover" }}
+            />
+          </div>
+        )}
       </div>
     ),
     size,

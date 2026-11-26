@@ -71,11 +71,16 @@ Copy [`.env.example`](.env.example) to `.env.local`. Both values are read at **b
    cp src/data/profile.example.ts src/data/profile.ts
    ```
    Every field is typed and documented in [`src/data/types.ts`](src/data/types.ts), so your editor will flag anything missing or misspelled. Dates use `"YYYY-MM"`; set `end: null` for a current role.
-3. **Add your résumé** (optional): save it as `public/resume.pdf`. If you skip this, the download buttons don't appear.
-4. **Change the colours** (optional): edit the tokens at the top of [`src/app/globals.css`](src/app/globals.css). Each theme has `--accent` and `--accent-2` gradient colours; keep both at 4.5:1 contrast or better against `--bg` and `--surface`.
+3. **Add your photo** (optional): run
+   ```bash
+   scripts/optimize-photo.sh path/to/your-photo.jpg
+   ```
+   It writes small WebP sizes (192/384/640 px) and a JPEG for the social card to `public/images/` (needs `cwebp`: `brew install webp`). Then set `photo: "/images/profile.webp"` in `profile.ts`. Without a photo, the hero and social card simply show text only.
+4. **Add your résumé** (optional): save it as `public/resume.pdf`. If you skip this, the download buttons don't appear.
+5. **Change the colours** (optional): edit the tokens at the top of [`src/app/globals.css`](src/app/globals.css). Each theme has `--accent` and `--accent-2` gradient colours; keep both at 4.5:1 contrast or better against `--bg` and `--surface`.
    Skill badges pick a logo or icon automatically from the skill name (see [`src/lib/tech.ts`](src/lib/tech.ts)); to add a brand logo, copy its path from [Simple Icons](https://simpleicons.org) into `TechLogos.tsx` and map it in `tech.ts`.
-5. **Update [`LICENSE`](LICENSE)** with your own name.
-6. Run `npm run dev` to check it, then deploy.
+6. **Update [`LICENSE`](LICENSE)** with your own name.
+7. Run `npm run dev` to check it, then deploy.
 
 The favicon (your initials), Open Graph image, page title, sitemap and
 structured data are all generated from `profile.ts`. There is nothing else to edit.

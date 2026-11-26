@@ -12,7 +12,15 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath,
   trailingSlash: true,
-  images: { unoptimized: true },
+  // Static export has no image server: next/image uses pre-sized files
+  // (scripts/optimize-photo.sh) through a custom loader. Keep these widths in
+  // sync with that script so srcset only lists files that exist.
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/imageLoader.ts",
+    imageSizes: [192, 384],
+    deviceSizes: [640],
+  },
   turbopack: {
     rules: {
       "*.css": {

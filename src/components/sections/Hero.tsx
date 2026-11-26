@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/site";
 import { techVisual } from "@/lib/tech";
@@ -32,8 +33,37 @@ const pipes = [
   { top: "88%", dur: "14s", delay: "-2s", alt: true },
 ];
 
+/**
+ * Circular photo with a cyan → violet ring and soft glow.
+ * Above the text on phones, beside it from md up. Likely the LCP element on
+ * desktop, so it is fetched eagerly with high priority (Next 16 replaces the
+ * deprecated `priority` prop with this).
+ */
+function ProfilePhoto({ src, alt }: { src: string; alt: string }) {
+  return (
+    <div className="rise relative shrink-0 self-start md:order-last md:self-center" style={rise(1)}>
+      <div
+        aria-hidden="true"
+        className="absolute -inset-8 rounded-full bg-[radial-gradient(closest-side,var(--glow),transparent)]"
+      />
+      <div className="relative rounded-full bg-gradient-to-br from-accent to-accent-2 p-[3px] shadow-[0_24px_60px_-24px_var(--glow-2)]">
+        <Image
+          src={src}
+          alt={alt}
+          width={288}
+          height={288}
+          sizes="(min-width: 1024px) 288px, (min-width: 768px) 224px, 144px"
+          loading="eager"
+          fetchPriority="high"
+          className="h-36 w-36 rounded-full border-4 border-bg bg-surface object-cover md:h-56 md:w-56 lg:h-72 lg:w-72"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function Hero({ showResume }: { showResume: boolean }) {
-  const { name, title, tagline, location, email, links, resume } = profile;
+  const { name, title, tagline, location, photo, email, links, resume } = profile;
 
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
@@ -55,6 +85,7 @@ export function Hero({ showResume }: { showResume: boolean }) {
 
       <div className="mx-auto max-w-5xl px-6 pb-24 pt-20 sm:pb-32 sm:pt-28">
         <div className="flex flex-col gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
+          {photo && <ProfilePhoto src={photo} alt={name} />}
           <div className="min-w-0 md:flex-1">
             <p
               className="rise inline-flex items-center gap-2 rounded-full border border-line bg-bg/85 px-3 py-1 font-mono text-xs text-muted"

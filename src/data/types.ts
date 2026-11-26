@@ -74,6 +74,12 @@ export interface Profile {
   /** One-line pitch under the title in the hero. */
   tagline: string;
   location: string;
+  /**
+   * Profile photo, as a path in public/ ending in ".webp", e.g. "/images/profile.webp".
+   * The site loads sized variants next to it (profile-192/384/640.webp, made by
+   * scripts/optimize-photo.sh). Omit to show the hero without a photo.
+   */
+  photo?: string;
   /** About section — one string per paragraph. */
   summary: string[];
   /** Optional headline numbers shown in the About section. */

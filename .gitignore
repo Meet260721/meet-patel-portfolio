@@ -32,3 +32,6 @@ Profile.pdf
 docs/linkedin.pdf
 Profile.pdf
 .idea/
+
+# large original photo; web versions live in public/images/
+assets/

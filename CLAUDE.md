@@ -61,3 +61,9 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
   once as an SVG sprite; skill → logo/icon mapping lives in `src/lib/tech.ts`.
 - Running `npm run build` while `npm run dev` is up can leave the browser with new markup
   but stale CSS. After building, restart the dev server (`rm -rf .next`) and hard-refresh.
+- Profile photo: original lives in `assets/` (git-ignored, never deployed);
+  `scripts/optimize-photo.sh` makes `public/images/profile-{192,384,640}.webp` + `profile-og.jpg`.
+  `next/image` uses the custom loader `src/lib/imageLoader.ts`; its widths must match
+  `images.imageSizes` + `deviceSizes` in next.config.ts and the script.
+- The published photo is mirrored (faces left, toward the hero text): regenerate with
+  `scripts/optimize-photo.sh assets/profile-mirrored.png` (made via `sips --flip horizontal`).

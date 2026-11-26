@@ -12,6 +12,7 @@ export const profile: Profile = {
   tagline:
     "I build scalable data pipelines and cloud data platforms that turn complex data into reliable, analytics-ready datasets.",
   location: "New York City Metropolitan Area",
+  photo: "/images/profile.webp",
 
   summary: [
     "Data Engineer with 3+ years of experience delivering scalable data pipelines, ETL/ELT workflows, and cloud solutions using Python, SQL, AWS, Snowflake, Databricks, and Hadoop.",
