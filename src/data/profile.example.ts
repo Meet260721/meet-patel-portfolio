@@ -39,8 +39,6 @@ export const profile: Profile = {
     linkedin: "https://www.linkedin.com/in/alex-example",
     github: "https://github.com/alex-example",
   },
-  // Put your résumé at public/resume.pdf. The buttons hide if the file is missing.
-  resume: "/resume.pdf",
 
   experience: [
     {

@@ -1,5 +1,4 @@
 import { profile } from "@/data/profile";
-import { hasResume } from "@/lib/resume";
 import { sections } from "@/lib/sections";
 import { siteUrl } from "@/lib/site";
 import { Hero } from "@/components/sections/Hero";
@@ -33,7 +32,6 @@ function personJsonLd() {
 }
 
 export default function Home() {
-  const showResume = hasResume();
   // Section number = position among the sections actually shown.
   const n = (id: string) => sections.findIndex((s) => s.id === id) + 1;
   const visible = (id: string) => n(id) > 0;
@@ -47,13 +45,13 @@ export default function Home() {
         }}
       />
       <LogoSprite />
-      <Hero showResume={showResume} />
+      <Hero />
       {visible("about") && <About index={n("about")} />}
       {visible("experience") && <Experience index={n("experience")} />}
       {visible("projects") && <Projects index={n("projects")} />}
       {visible("skills") && <Skills index={n("skills")} />}
       {visible("education") && <Education index={n("education")} />}
-      <Contact index={n("contact")} showResume={showResume} />
+      <Contact index={n("contact")} />
       <ChatWidget
         firstName={profile.name.split(/\s+/)[0]}
         starters={starterQuestions()}

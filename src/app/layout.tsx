@@ -2,9 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { profile } from "@/data/profile";
 import { asset, siteUrl } from "@/lib/site";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { RevealObserver } from "@/components/RevealObserver";
 import "./globals.css";
 
 // Body: Geist · Headings: Space Grotesk · Labels/badges: JetBrains Mono (all self-hosted by next/font)
@@ -78,14 +75,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="flex min-h-screen flex-col font-sans">
-        <Header />
-        <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-          {children}
-        </main>
-        <Footer />
-        <RevealObserver />
-      </body>
+      <body className="flex min-h-screen flex-col font-sans">{children}</body>
     </html>
   );
 }

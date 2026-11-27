@@ -103,11 +103,6 @@ export interface Profile {
   highlights?: Highlight[];
   email: string;
   links: SocialLinks;
-  /**
-   * Path of a résumé inside `public/`, e.g. "/resume.pdf".
-   * The download button is hidden automatically if the file does not exist.
-   */
-  resume?: string;
   experience: Experience[];
   /** Hidden when empty. */
   projects: Project[];

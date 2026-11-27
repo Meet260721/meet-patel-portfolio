@@ -246,3 +246,23 @@ export const ChevronDownIcon = (p: IconProps) => (
     <path d="m6 9 6 6 6-6" />
   </Stroke>
 );
+
+export const DocumentIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+    <path d="M14 3v5h5M9 13h6M9 17h6" />
+  </Stroke>
+);
+
+export const PrinterIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
+    <path d="M7 14h10v7H7z" />
+  </Stroke>
+);
+
+export const ArrowLeftIcon = (p: IconProps) => (
+  <Stroke {...p}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </Stroke>
+);

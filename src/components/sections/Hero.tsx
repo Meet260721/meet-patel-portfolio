@@ -1,11 +1,11 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { profile } from "@/data/profile";
-import { asset } from "@/lib/site";
 import { techVisual } from "@/lib/tech";
 import {
   ArrowRightIcon,
-  DownloadIcon,
+  DocumentIcon,
   GitHubIcon,
   LinkedInIcon,
   MailIcon,
@@ -63,8 +63,8 @@ function ProfilePhoto({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export function Hero({ showResume }: { showResume: boolean }) {
-  const { name, title, tagline, location, availability, photo, email, links, resume } = profile;
+export function Hero() {
+  const { name, title, tagline, location, availability, photo, email, links } = profile;
   const openTo = availability?.roles?.length
     ? `Open to ${availability.roles.join(" / ")} roles`
     : availability?.status;
@@ -128,12 +128,10 @@ export function Hero({ showResume }: { showResume: boolean }) {
               <a href="#experience" className="btn btn-ghost">
                 View experience
               </a>
-              {showResume && resume && (
-                <a href={asset(resume)} download className="btn btn-ghost">
-                  <DownloadIcon width={16} height={16} />
-                  Download résumé
-                </a>
-              )}
+              <Link href="/resume" className="btn btn-ghost">
+                <DocumentIcon width={16} height={16} />
+                Résumé
+              </Link>
               <ul className="flex items-center gap-1 sm:ml-2" aria-label="Profiles">
                 {links.github && (
                   <li>

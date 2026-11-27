@@ -505,3 +505,24 @@ h3 {
     transform: none;
   }
 }
+
+/* ============================================================
+   Printing (the /resume page is designed for it)
+   ============================================================ */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+  /* Print the résumé sheet in its light colours even when the dark theme is on. */
+  .resume-page {
+    color-scheme: light;
+  }
+  a {
+    text-decoration: none;
+  }
+}

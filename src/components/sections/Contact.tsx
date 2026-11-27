@@ -1,7 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import { profile } from "@/data/profile";
-import { asset } from "@/lib/site";
-import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, SendIcon } from "../Icons";
+import Link from "next/link";
+import { DocumentIcon, GitHubIcon, LinkedInIcon, MailIcon, SendIcon } from "../Icons";
 import { Section } from "../Section";
 
 interface Channel {
@@ -23,8 +23,8 @@ const btnSize =
   "h-11 w-full justify-center gap-1.5 px-2.5 text-[13px] sm:h-12 sm:w-auto sm:min-w-36 sm:gap-2 sm:px-6 sm:text-sm";
 const iconSize = "h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px]";
 
-export function Contact({ index, showResume }: { index: number; showResume: boolean }) {
-  const { name, email, links, resume } = profile;
+export function Contact({ index }: { index: number }) {
+  const { name, email, links } = profile;
 
   // Addresses and URLs come from profile.ts; only the labels are shown.
   const channels: Channel[] = [
@@ -92,14 +92,12 @@ export function Contact({ index, showResume }: { index: number; showResume: bool
             ))}
           </ul>
 
-          {showResume && resume && (
-            <div className="mt-4">
-              <a href={asset(resume)} download className="btn btn-ghost h-12 px-6">
-                <DownloadIcon width={16} height={16} className="text-accent" />
-                Download résumé (PDF)
-              </a>
-            </div>
-          )}
+          <div className="mt-4">
+            <Link href="/resume" className="btn btn-ghost h-12 px-6">
+              <DocumentIcon width={16} height={16} className="text-accent" />
+              View résumé
+            </Link>
+          </div>
         </div>
       </div>
     </Section>

@@ -30,8 +30,10 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
 
 - **Projects**: section exists but is hidden when `profile.projects` is empty.
 - **Phone**: never shown on the public site (not stored in profile.ts).
-- **Resume**: button links to `public/resume.pdf`; hidden if that file doesn't exist
-  (checked at build time). Never serve the LinkedIn PDF.
+- **Resume**: `/resume` page generated from `profile.ts` (print-friendly, "Print / Save as PDF").
+  Replaced the earlier `public/resume.pdf` button. Never serve the LinkedIn PDF.
+- **Routes**: the home page lives in the `src/app/(site)` route group (its layout adds header/footer);
+  `/resume` has its own chrome-free layout. Résumé sheet uses fixed light colours (paper), not theme tokens.
 - **Site URL**: `NEXT_PUBLIC_SITE_URL`, falling back to `http://localhost:3000`.
   Documented in `.env.example` and README.
 - **AI assistant** ("Ask about Meet"): `/api/chat` calls `claude-sonnet-5-5` with `ANTHROPIC_API_KEY`

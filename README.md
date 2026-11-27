@@ -15,7 +15,8 @@ template** by swapping in your own data ([see below](#use-this-template-with-you
 
 - **Data-driven**: every piece of content lives in [`src/data/profile.ts`](src/data/profile.ts). Components contain no personal details.
 - **Sections**: Hero with call-to-action buttons, About with headline stats, Experience timeline, Projects cards, Skills, Education and Certifications, Contact.
-- **Hides what you don't use**: sections with no data (e.g. no projects yet) are left out of the page and the navigation. The résumé buttons appear only when `public/resume.pdf` exists.
+- **Hides what you don't use**: sections with no data (e.g. no projects yet) are left out of the page and the navigation.
+- **Printable résumé** at `/resume`, generated from `profile.ts` so it never goes out of date. Visitors print it or save it as a PDF from the browser; it fits two US Letter / A4 pages.
 - **"Ask about Meet" AI assistant**: a chat widget that answers visitor questions using only `profile.ts`, through a server-side API route that calls Claude (`claude-sonnet-5-5`). The API key stays on the server; answers are short, on-topic and never invented.
 - **Dark and light mode**: follows the OS setting by default and remembers a manual choice. The theme is set before the first paint, so pages never flash the wrong colours.
 - **Techy visual design**: cyan → violet palette, Space Grotesk headings with JetBrains Mono labels, an animated hero background (drifting glow, grid and "data pipeline" packets), icons for every section, and skill badges with tech logos.
@@ -87,7 +88,7 @@ Copy [`.env.example`](.env.example) to `.env.local` for local development (git-i
    scripts/optimize-photo.sh path/to/your-photo.jpg
    ```
    It writes small WebP sizes (192/384/640 px) and a JPEG for the social card to `public/images/` (needs `cwebp`: `brew install webp`). Then set `photo: "/images/profile.webp"` in `profile.ts`. Without a photo, the hero and social card simply show text only.
-4. **Add your résumé** (optional): save it as `public/resume.pdf`. If you skip this, the download buttons don't appear.
+4. **Check your résumé** at http://localhost:3000/resume: it is built from the same `profile.ts` data, so there is nothing extra to maintain.
 5. **Change the colours** (optional): edit the tokens at the top of [`src/app/globals.css`](src/app/globals.css). Each theme has `--accent` and `--accent-2` gradient colours; keep both at 4.5:1 contrast or better against `--bg` and `--surface`.
    Skill badges pick a logo or icon automatically from the skill name (see [`src/lib/tech.ts`](src/lib/tech.ts)); to add a brand logo, copy its path from [Simple Icons](https://simpleicons.org) into `TechLogos.tsx` and map it in `tech.ts`.
 6. **Update [`LICENSE`](LICENSE)** with your own name.

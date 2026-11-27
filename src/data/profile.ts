@@ -34,7 +34,6 @@ export const profile: Profile = {
     linkedin: "https://www.linkedin.com/in/meetpatel369",
     github: "https://github.com/Meet260721",
   },
-  resume: "/resume.pdf",
 
   experience: [
     {
