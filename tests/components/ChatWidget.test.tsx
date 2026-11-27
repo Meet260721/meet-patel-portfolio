@@ -42,6 +42,34 @@ describe("ChatWidget", () => {
     expect(screen.getByRole("dialog")).toBeTruthy();
   });
 
+  it("hides its floating button while that would cover a [data-open-chat] hint", () => {
+    let fire: (hit: boolean) => void = () => {};
+    vi.stubGlobal(
+      "IntersectionObserver",
+      class {
+        constructor(cb: IntersectionObserverCallback) {
+          fire = (hit) => cb([{ isIntersecting: hit, target: document.querySelector("[data-open-chat]")! } as never], this as never);
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    render(
+      <>
+        <button type="button" data-open-chat>
+          Ask my AI assistant
+        </button>
+        <ChatWidget firstName="Meet" starters={starters} maxChars={500} maxHistory={10} />
+      </>,
+    );
+    const button = toggle();
+    expect(button.className).not.toContain("invisible");
+    act(() => fire(true));
+    expect(button.className).toContain("invisible");
+    act(() => fire(false));
+    expect(button.className).not.toContain("invisible");
+  });
+
   it("sends the question (with the honeypot field) and shows the reply", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ reply: "Meet is a Data Engineer at Teresa Pharma LLC." }), { status: 200 }),

@@ -24,6 +24,8 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
   const [pending, setPending] = useState(false);
   // Honeypot: real visitors never see or fill this; simple bots often do.
   const [website, setWebsite] = useState("");
+  // True while a [data-open-chat] hint sits under the floating button (short phones).
+  const [coversHint, setCoversHint] = useState(false);
 
   const panelId = useId();
   const titleId = useId();
@@ -45,6 +47,42 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
     }
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // Hide the floating button while it would cover a [data-open-chat] hint: the
+  // hint opens the chat too. The observer's root is shrunk to the button's own
+  // corner of the viewport, so it only fires when the two actually overlap.
+  useEffect(() => {
+    const button = buttonRef.current;
+    const hints = document.querySelectorAll("[data-open-chat]");
+    if (!button || hints.length === 0 || typeof IntersectionObserver === "undefined") return;
+
+    let observer: IntersectionObserver | undefined;
+    const covered = new Set<Element>();
+    function observe() {
+      observer?.disconnect();
+      covered.clear();
+      const r = button!.getBoundingClientRect();
+      const top = Math.max(0, Math.floor(r.top - 8));
+      const left = Math.max(0, Math.floor(r.left - 8));
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) covered.add(e.target);
+            else covered.delete(e.target);
+          }
+          setCoversHint(covered.size > 0);
+        },
+        { rootMargin: `-${top}px 0px 0px -${left}px` },
+      );
+      hints.forEach((h) => observer!.observe(h));
+    }
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", observe);
+    };
   }, []);
 
   // Focus the input when the panel opens.
@@ -126,7 +164,9 @@ export function ChatWidget({ firstName, starters, maxChars, maxHistory }: ChatWi
           openerRef.current = null;
           setOpen(true);
         }}
-        className="btn btn-primary fixed bottom-5 right-5 z-40 h-12 px-5 shadow-lg"
+        className={`btn btn-primary fixed bottom-5 right-5 z-40 h-12 px-5 shadow-lg ${
+          coversHint && !open ? "invisible" : ""
+        }`}
       >
         {open ? <CloseIcon width={18} height={18} /> : <ChatIcon width={18} height={18} />}
         <span>{open ? "Close" : `Ask about ${firstName}`}</span>
