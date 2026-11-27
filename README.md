@@ -6,6 +6,8 @@ Personal portfolio website: a fast, accessible, single-page site built with
 Next.js and Tailwind CSS, with an AI assistant that answers recruiter questions
 from the profile data. Deployed on Vercel.
 
+**Live site: [meet-patel-portfolio-steel.vercel.app](https://meet-patel-portfolio-steel.vercel.app)**
+
 All content comes from one typed data file, so you can **reuse it as a
 template** by swapping in your own data ([see below](#use-this-template-with-your-own-data)).
 
@@ -136,6 +138,7 @@ The site runs on [Vercel](https://vercel.com) as a standard Next.js app. The pag
 2. Add an Upstash Redis database (Vercel → **Storage** → Marketplace → Upstash, or a free database at [console.upstash.com](https://console.upstash.com)).
 3. Under **Environment Variables**, add `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-project.vercel.app`) and, unless the Upstash integration added them, `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`.
 4. Deploy. Later pushes to `main` redeploy automatically.
+5. Use the address under **Settings → Domains** (the production domain) for `NEXT_PUBLIC_SITE_URL` and for sharing. Per-deployment URLs (`project-<id>-<team>.vercel.app`) sit behind Vercel's login with the default Deployment Protection.
 
 ## Project structure
 
