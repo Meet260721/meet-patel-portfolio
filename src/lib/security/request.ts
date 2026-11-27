@@ -17,7 +17,9 @@ export function clientIp(request: Request): string {
 
 /** Origins allowed to call the API: the site itself (and this deployment's own URLs on Vercel). */
 function allowedOrigins(): Set<string> {
-  const origins = new Set<string>([new URL(siteUrl).origin]);
+  const origins = new Set<string>();
+  // siteUrl falls back to localhost when NEXT_PUBLIC_SITE_URL is unset: never trust that on Vercel.
+  if (process.env.NEXT_PUBLIC_SITE_URL || !process.env.VERCEL) origins.add(new URL(siteUrl).origin);
   for (const host of [
     process.env.VERCEL_PROJECT_PRODUCTION_URL, // e.g. my-portfolio.vercel.app
     process.env.VERCEL_BRANCH_URL, // preview deployments

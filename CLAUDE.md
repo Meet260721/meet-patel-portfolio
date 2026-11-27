@@ -50,7 +50,11 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
 
 - Next.js 16 — APIs differ from older versions; read `node_modules/next/dist/docs/`
   before using an unfamiliar API (see AGENTS.md).
-- Commands: `npm run dev` (port 3000), `npm run build`, `npm start` (serves the build), `npm run lint`.
+- Commands: `npm run dev` (port 3000), `npm run build`, `npm start` (serves the build), `npm run lint`, `npm test` (Vitest).
+- Tests (`tests/`, Vitest + Testing Library + jsdom) never hit the network: the Anthropic SDK is mocked,
+  rate limits use the in-memory limiter. CI (`.github/workflows/ci.yml`, Node 22) runs lint, test, build.
+- npm 11.3 crashes (`edgesOut`) resolving Vitest 5's optional peers; adding test packages needs
+  `npm i -D --legacy-peer-deps …` (plain `npm ci` from the lockfile works).
 - Metadata routes (og-image, favicons, sitemap, robots) keep `export const dynamic = "force-static"`
   so they are prerendered; only `/api/chat` is dynamic.
 - OG image and favicons are route handlers in folders named `*.png` so the exported
