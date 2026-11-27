@@ -35,3 +35,6 @@ Profile.pdf
 
 # large original photo; web versions live in public/images/
 assets/
+
+# LinkedIn post drafts and screenshots (private, never committed)
+docs/linkedin-post/
