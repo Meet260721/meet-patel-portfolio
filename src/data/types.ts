@@ -68,6 +68,8 @@ export interface Project {
   title: string;
   description: string;
   tech: string[];
+  /** Optional key points shown as bullets on the card and the résumé (strongest first). */
+  highlights?: string[];
   /** Source-code link (optional). */
   repo?: string;
   /** Live demo / write-up link (optional). */

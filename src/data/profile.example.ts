@@ -68,6 +68,8 @@ export const profile: Profile = {
     {
       title: "Open Source Tool",
       description: "A command-line tool that does one thing well.",
+      // Optional bullets shown on the card and the résumé.
+      highlights: ["Used by 200+ developers.", "Single static binary, no runtime dependencies."],
       tech: ["Go"],
       repo: "https://github.com/alex-example/tool",
     },

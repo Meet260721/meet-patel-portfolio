@@ -125,8 +125,8 @@ export default function ResumePage() {
           <ResumeSection title="Projects">
             <div className="space-y-3">
               {projects.map((p) => (
-                <article key={p.title} className="break-inside-avoid">
-                  <h3 className="font-semibold text-slate-950">
+                <article key={p.title}>
+                  <h3 className="break-after-avoid font-semibold text-slate-950">
                     {p.title}
                     {(p.url ?? p.repo) && (
                       <a
@@ -138,7 +138,18 @@ export default function ResumePage() {
                     )}
                   </h3>
                   <p className="mt-0.5">{p.description}</p>
-                  <p className="mt-0.5 text-[12.5px] text-slate-600 print:text-[9pt]">{p.tech.join(", ")}</p>
+                  {p.highlights && p.highlights.length > 0 && (
+                    <ul className="mt-1 list-disc space-y-0.5 pl-5 marker:text-slate-400">
+                      {p.highlights.map((h) => (
+                        <li key={h} className="break-inside-avoid">
+                          {h}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <p className="mt-1 text-[12.5px] text-slate-600 print:text-[9pt]">
+                    <span className="font-medium text-slate-800">Tech:</span> {p.tech.join(", ")}
+                  </p>
                 </article>
               ))}
             </div>

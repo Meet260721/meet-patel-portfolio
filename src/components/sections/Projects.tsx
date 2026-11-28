@@ -9,6 +9,8 @@ const linkCls =
 
 /** Rendered only when profile.projects is non-empty (see app/page.tsx). */
 export function Projects({ index }: { index: number }) {
+  // A single project spans the full width instead of leaving half a row empty.
+  const solo = profile.projects.length === 1;
   return (
     <Section id="projects" title="Projects" index={index} icon={FolderCodeIcon}>
       <ul className="grid gap-6 md:grid-cols-2">
@@ -17,7 +19,7 @@ export function Projects({ index }: { index: number }) {
             key={p.title}
             data-reveal
             style={{ "--d": i % 2 } as CSSProperties}
-            className="card card-hover group flex flex-col p-6"
+            className={`card card-hover group flex flex-col p-6 ${solo ? "md:col-span-2 md:p-8" : ""}`}
           >
             <div className="flex items-start justify-between gap-4">
               <span className="icon-tile" aria-hidden="true">
@@ -27,7 +29,18 @@ export function Projects({ index }: { index: number }) {
             <h3 className="mt-5 text-lg font-semibold text-fg transition-colors group-hover:text-accent">
               {p.title}
             </h3>
-            <p className="mt-2 flex-1 leading-relaxed text-muted">{p.description}</p>
+            <p className={`mt-2 leading-relaxed text-muted ${p.highlights?.length ? "" : "flex-1"}`}>{p.description}</p>
+
+            {p.highlights && p.highlights.length > 0 && (
+              <ul className={`mt-4 flex-1 space-y-2 text-sm leading-relaxed text-muted ${solo ? "lg:columns-2 lg:gap-10" : ""}`}>
+                {p.highlights.map((h) => (
+                  <li key={h} className="relative break-inside-avoid pl-5 lg:mb-2">
+                    <span className="absolute left-0 top-[0.6em] h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+                    {h}
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {p.tech.length > 0 && (
               <ul className="mt-5 flex flex-wrap gap-2" aria-label={`Technologies used in ${p.title}`}>

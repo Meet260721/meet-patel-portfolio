@@ -4,6 +4,7 @@ import { profile } from "@/data/profile";
 import { Contact } from "@/components/sections/Contact";
 import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
+import { Projects } from "@/components/sections/Projects";
 
 describe("Hero", () => {
   it("shows the name, title, availability and key links", () => {
@@ -62,5 +63,22 @@ describe("Contact", () => {
     if (profile.links.linkedin) expect(screen.getByRole("link", { name: /^linkedin/i })).toBeTruthy();
     expect(screen.getByRole("link", { name: /view résumé/i }).getAttribute("href")).toBe("/resume");
     expect(document.body.textContent).not.toMatch(/phone/i);
+  });
+});
+
+describe("Projects", () => {
+  it.runIf(profile.projects.length > 0)("shows each project with its highlights and links", () => {
+    render(<Projects index={3} />);
+    for (const p of profile.projects) {
+      const card = screen.getByRole("heading", { level: 3, name: p.title }).closest("li")!;
+      const c = within(card);
+      expect(c.getByText(p.description)).toBeTruthy();
+      for (const h of p.highlights ?? []) expect(c.getByText(h)).toBeTruthy();
+      if (p.repo) {
+        const link = c.getByRole("link", { name: new RegExp(`source\\s*code for ${p.title}`, "i") });
+        expect(link.getAttribute("href")).toBe(p.repo);
+        expect(link.getAttribute("rel")).toContain("noopener");
+      }
+    }
   });
 });

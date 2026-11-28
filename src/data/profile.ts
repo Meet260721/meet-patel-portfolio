@@ -70,8 +70,23 @@ export const profile: Profile = {
     },
   ],
 
-  // Add 2–4 projects here; the section stays hidden while this list is empty.
-  projects: [],
+  // The section stays hidden while this list is empty.
+  projects: [
+    {
+      title: "CFPB Consumer Complaints Lakehouse",
+      description:
+        "An automated lakehouse that ingests the CFPB's public consumer complaint data every day and serves analytics-ready tables to a Databricks SQL dashboard, using a Bronze, Silver and Gold medallion design on Delta Lake.",
+      highlights: [
+        "Processes more than 17 million complaint records, with daily incremental loads instead of full reprocessing.",
+        "Daily pipeline: EventBridge triggers AWS Lambda to pull the previous day's complaints from the CFPB API into date-partitioned S3, then a Databricks Workflow merges them through Bronze, Silver and Gold.",
+        "Idempotent Delta Lake MERGE on complaint_id, so reruns never create duplicates.",
+        "Data-quality gates: ingestion fails before writing if record counts don't match the API, plus date, schema and duplicate checks.",
+        "No stored AWS keys: IAM roles with Unity Catalog storage credentials and external locations, least-privilege S3 access.",
+      ],
+      tech: ["Python", "PySpark", "SQL", "Databricks", "Delta Lake", "Unity Catalog", "AWS Lambda", "AWS S3", "EventBridge"],
+      repo: "https://github.com/Meet260721/cfpb-complaints-lakehouse",
+    },
+  ],
 
   skills: [
     { category: "Languages", items: ["Python", "SQL", "PySpark"] },

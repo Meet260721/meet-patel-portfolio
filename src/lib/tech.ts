@@ -42,6 +42,9 @@ const exact: Record<string, TechVisual> = {
   awslambda: { kind: "icon", Icon: LambdaIcon },
   redshift: { kind: "icon", Icon: WarehouseIcon },
   cloudwatch: { kind: "icon", Icon: ActivityIcon },
+  eventbridge: { kind: "icon", Icon: FlowIcon },
+  amazoneventbridge: { kind: "icon", Icon: FlowIcon },
+  deltalake: { kind: "icon", Icon: WavesIcon },
 };
 
 /** Keyword fallbacks for free-form skills like "Data Quality & Validation". */
