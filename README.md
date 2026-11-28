@@ -8,6 +8,10 @@ from the profile data. Deployed on Vercel.
 
 **Live site: [meet-patel-portfolio-steel.vercel.app](https://meet-patel-portfolio-steel.vercel.app)**
 
+<a href="media/brag.mp4"><img src="media/brag.jpg" alt="Launch video poster: Meet Patel, Data Engineer. Click to watch the 20-second video." width="480"></a>
+
+▶️ [Watch the 20-second launch video](media/brag.mp4) ([how it was planned](media/brag-plan.md))
+
 All content comes from one typed data file, so you can **reuse it as a
 template** by swapping in your own data ([see below](#use-this-template-with-your-own-data)).
 
