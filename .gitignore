@@ -38,3 +38,6 @@ assets/
 
 # LinkedIn post drafts and screenshots (private, never committed)
 docs/linkedin-post/
+
+# brag video scratch output (only the final media/ files are committed)
+brag-output*/
