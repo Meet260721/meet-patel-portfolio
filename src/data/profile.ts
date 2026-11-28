@@ -127,6 +127,9 @@ export const profile: Profile = {
 
   certifications: [],
 
+  // Education stays on the résumé page and in the assistant, not on the home page.
+  hiddenSections: ["education"],
+
   seo: {
     title: "Meet Patel — Data Engineer",
     description:

@@ -43,6 +43,8 @@ export at `docs/linkedin.pdf` (git-ignored: it contains private contact details)
 - Never commit `.env*` (except `.env.example`), PDFs, `.idea/` or `docs/linkedin-post/`.
 - **Headline**: hero shows "Data Engineer"; experience shows "Data Engineer at Teresa Pharma LLC".
 - Section with no data (e.g. certifications) is hidden.
+- **Education**: not shown on the home page (`hiddenSections: ["education"]` in profile.ts); still on `/resume`
+  and known to the assistant. Certifications would render inside that hidden section, so unhide it if any are added.
 - No animation/theme libraries: theme toggle and reveal animations are hand-written;
   animations respect `prefers-reduced-motion`.
 

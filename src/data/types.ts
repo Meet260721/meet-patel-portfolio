@@ -49,6 +49,9 @@ export interface Availability {
   notes?: string;
 }
 
+/** Home-page sections that can be hidden with `hiddenSections`. */
+export type SectionId = "about" | "experience" | "projects" | "skills" | "education";
+
 export interface Education {
   school: string;
   degree: string;
@@ -112,6 +115,11 @@ export interface Profile {
   education: Education[];
   /** Hidden when empty. */
   certifications: Certification[];
+  /**
+   * Home-page sections to leave out even though they have data (the résumé
+   * page and the assistant still use it). Education also holds certifications.
+   */
+  hiddenSections?: SectionId[];
   /** SEO metadata. */
   seo: {
     /** <title> and Open Graph title. */

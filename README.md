@@ -22,7 +22,7 @@ template** by swapping in your own data ([see below](#use-this-template-with-you
 ## Features
 
 - **Data-driven**: every piece of content lives in [`src/data/profile.ts`](src/data/profile.ts). Components contain no personal details.
-- **Sections**: Hero with call-to-action buttons and an optional "Open to … roles" line, About with headline stats, Experience timeline, Projects cards, Skills, Education and Certifications, Contact.
+- **Sections**: Hero with call-to-action buttons and an optional "Open to … roles" line, About with headline stats, Experience timeline, Projects cards, Skills, Education and Certifications, Contact. Any section can be left off the home page with `hiddenSections` while the résumé and assistant still use its data.
 - **Hides what you don't use**: sections with no data (e.g. no projects yet) are left out of the page and the navigation.
 - **Printable résumé** at `/resume`, generated from `profile.ts` so it never goes out of date. Visitors print it or save it as a PDF from the browser; it fits two US Letter / A4 pages.
 - **"Ask about Meet" AI assistant**: a chat widget that answers visitor questions using only `profile.ts`, through a server-side API route that calls Claude (`claude-sonnet-5-5`). The API key stays on the server; answers are short, on-topic and never invented.

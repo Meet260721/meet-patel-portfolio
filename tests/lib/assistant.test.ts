@@ -40,3 +40,14 @@ describe("starter questions", () => {
     expect(starterQuestions(without)).not.toContain(`Is ${first} open to new roles?`);
   });
 });
+
+describe("site sections in the prompt", () => {
+  it("only points to sections the home page shows", () => {
+    const line = buildSystemPrompt({ ...profile, hiddenSections: ["education"] })
+      .split("\n")
+      .find((l) => l.includes("relevant part of the site"))!;
+    expect(line).not.toContain("Education");
+    expect(line).toContain("Résumé");
+    expect(buildSystemPrompt({ ...profile, hiddenSections: [] })).toMatch(/relevant part of the site \(.*Education/);
+  });
+});

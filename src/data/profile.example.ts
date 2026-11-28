@@ -108,6 +108,10 @@ export const profile: Profile = {
     },
   ],
 
+  // Optional: leave sections off the home page even though they have data
+  // (the résumé page and the assistant still use it), e.g.
+  // hiddenSections: ["education"],
+
   seo: {
     title: "Alex Example — Software Engineer",
     description:

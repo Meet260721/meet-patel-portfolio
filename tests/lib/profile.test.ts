@@ -27,4 +27,9 @@ describe("profile data", () => {
     expect(ids.includes("projects")).toBe(profile.projects.length > 0);
     expect(ids).toContain("contact");
   });
+
+  it("leaves out sections listed in hiddenSections", () => {
+    const ids = sections.map((s) => s.id);
+    for (const id of profile.hiddenSections ?? []) expect(ids).not.toContain(id);
+  });
 });

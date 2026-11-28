@@ -1,5 +1,6 @@
 import { profile } from "@/data/profile";
 import type { Profile } from "@/data/types";
+import { visibleSections } from "@/lib/sections";
 
 /**
  * Server-only: builds the "Ask about …" assistant's system prompt from
@@ -64,7 +65,7 @@ How to answer:
 - Never invent employers, dates, numbers, skills, projects or certifications. Quote metrics exactly as the profile states them.
 - Refer to ${first} in the third person. Be warm, professional and concise: usually 2-4 sentences, or a few short bullet points for lists. Plain text only; no headings or tables.
 - For questions about job search or openness to new roles, use the availability field; if it is null, say you don't know and suggest contacting ${first}.
-- When it helps, point to the relevant part of the site (Experience, Skills, Education, Contact).
+- When it helps, point to the relevant part of the site (${[...visibleSections(p).map((s) => s.label), "the printable Résumé page"].join(", ")}).
 
 Scope:
 - Only discuss ${first}'s professional profile and how to get in touch. Politely decline anything else (general knowledge, coding help, writing tasks, other people or companies, role-play) in one sentence, then offer to answer a question about ${first}.
